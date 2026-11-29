@@ -18,6 +18,7 @@ export const RELEASE_FAMILIES = [
     {
         id: 'freer',
         name: 'Freer',
+        icon: '../images/apps/freer.png',
         tagline: {
             en: 'Basic life skills for flyers living in the free universe: wallet, identity, messaging, voice calls and meetings.',
             zh: '飞人在自由宇宙中生活的基本技能：钱包、身份、通讯、语音通话与会议。'
@@ -103,6 +104,7 @@ export const RELEASE_FAMILIES = [
     {
         id: 'safe',
         name: 'Safe',
+        icon: '../images/apps/safe.png',
         tagline: {
             en: 'Offline wallet for personal data security: keys, secrets, TOTP, multisig and transaction signing on an offline device.',
             zh: '用于个人数据安全的离线钱包：在离线设备上管理密钥、秘密、TOTP、多签及交易签名。'
@@ -178,6 +180,7 @@ export const RELEASE_FAMILIES = [
     {
         id: 'mycoins',
         name: 'MyCoins',
+        icon: '../images/apps/mycoins.png',
         tagline: {
             en: 'Multi-chain cryptocurrency management with the same private key.',
             zh: '用同一私钥管理多条链上的密码货币。'
@@ -251,6 +254,7 @@ export const RELEASE_FAMILIES = [
     {
         id: 'qr',
         name: 'EasyQR / ScanQR',
+        icon: '../images/apps/qr.png',
         tagline: {
             en: 'Continuously scan or make multiple QR codes; long content is split across several codes.',
             zh: '连续扫描或生成多个二维码，长内容自动拆分到多个码中。'

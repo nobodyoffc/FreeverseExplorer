@@ -259,6 +259,32 @@
     line-height: 1.5;
 }
 
+.dl-family-head.with-icon {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.dl-app-icon {
+    flex: none;
+    width: 56px;
+    height: 56px;
+    border-radius: 22%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 600px) {
+    .dl-family-head.with-icon {
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    .dl-app-icon {
+        width: 44px;
+        height: 44px;
+    }
+}
+
 .dl-builds {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

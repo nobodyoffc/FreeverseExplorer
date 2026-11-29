@@ -1,5 +1,5 @@
 // Download page - renders the release catalog from download-data.js
-import { GITHUB_OWNER, SIGNING, RELEASE_FAMILIES, OTHER_DOWNLOADS, GUIDE } from './download-data.js?v=20261101f';
+import { GITHUB_OWNER, SIGNING, RELEASE_FAMILIES, OTHER_DOWNLOADS, GUIDE } from './download-data.js?v=20261129b';
 import { SCHOOL } from './school-data.js?v=20261129a';
 
 const FILTER_STORAGE_KEY = 'downloadPlatformFilter';
@@ -307,9 +307,12 @@ function renderReleases() {
         if (builds.length === 0) return '';
         return `
         <section class="dl-family" id="${esc(family.id)}">
-            <div class="dl-family-head">
-                <h3>${esc(family.name)}</h3>
-                <p>${esc(t(family.tagline))}</p>
+            <div class="dl-family-head${family.icon ? ' with-icon' : ''}">
+                ${family.icon ? `<img class="dl-app-icon" src="${esc(family.icon)}" alt="" width="56" height="56">` : ''}
+                <div>
+                    <h3>${esc(family.name)}</h3>
+                    <p>${esc(t(family.tagline))}</p>
+                </div>
             </div>
             <div class="dl-builds${builds.length > 1 ? ' two' : ''}">
                 ${builds.map(renderBuild).join('')}
