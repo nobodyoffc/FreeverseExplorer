@@ -15,27 +15,27 @@ export const SCHOOL = {
   "lists": [
     {
       "name": "DIDS.txt",
-      "size": 2761,
-      "sha256": "c9f9a1a25b5967c40f7052bd00c11a57fb38bc05b33339fb01929aed00d783be",
-      "did": "b3e8ca55662f900f3be778b0f8fd2338d10043e3b5295b1e4cf887b85eacbf91"
+      "size": 2846,
+      "sha256": "ac67de494b225a5c38a978341c4de728e28eda4b39c8e410f581d4721997d485",
+      "did": "6152497f2ec69956c7198731044bbf4393aabc2542d23ca4dbda72d6fe4122c1"
     },
     {
       "name": "DIDS.sig.json",
-      "size": 2986,
-      "sha256": "5c0fbdb9e1bf64c386a2372ebd0cc59e374c9ea2c8abd6c99b7b8483b47f1c6d",
-      "did": "ad73154b1ad4640f162e2082d5787c39a2a3432cfde74a306f71ef2b85b3a765"
+      "size": 3071,
+      "sha256": "5ee9af1427dc522e631ce1b93e09677b9a04d4adafdd477f0a21a035d0d4f7bf",
+      "did": "63acef722a2e460f2e61ee96646d83641205fdafb324327ee1cb94126ee5cd9d"
     },
     {
       "name": "SHA256SUMS.txt",
-      "size": 2732,
-      "sha256": "05959569c1a0cd910a4c7117bc20e9db995d38386f3ac5308344a219295117b5",
-      "did": "14cedab2385b24c5bf55a10f77587a7fc4461cb96d1845287e5fd4952a89db51"
+      "size": 2817,
+      "sha256": "1543e5235de1cd72059eab63bdc66d35e9dac3fa18d210621892ba53779b264c",
+      "did": "50c007fff0a0336890e7427fb163ecff055b9b8ae1bc5ddac3aead6b9acceac4"
     },
     {
       "name": "SHA256SUMS.sig.json",
-      "size": 2956,
-      "sha256": "14f7e2ff44085a5fdaa923f1d6272d71386a71b93fa9b74b05da578c8e6ecff2",
-      "did": "d2daf4961012d2c7c9ecf1c2e8f61eeca73fed22b9cd9547a29d8b5b965b1be6"
+      "size": 3041,
+      "sha256": "6dff7e129890a5342de438581a827609802383b77cdca7baa2036674cb942d68",
+      "did": "0ff1aa7093bef5490146600e14348331665e94bd9ca9d6be45b35216c45e5397"
     }
   ],
   "series": [
@@ -56,9 +56,9 @@ export const SCHOOL = {
           "seconds": 208,
           "video": {
             "name": "U1-01.mp4",
-            "size": 16686077,
-            "sha256": "42e02481f684a7f14de01af16ccdf64a6e276008e0cd59cc195e9ae9515aab92",
-            "did": "e6840d7b180dee5d2eb14c440af89674325a8c2e25c50366b64bff4b2a26a24b"
+            "size": 16795836,
+            "sha256": "28d9c8135e018787fd7222d3eeef56a9cb03ee5dd4ee59262e4093aadda27edd",
+            "did": "9aaa08a416953ed5a15c3eca4837f525a5e70544795b3f0630c0d8af68ea92d4"
           },
           "cover": {
             "name": "U1-01-cover.png",
@@ -341,9 +341,9 @@ export const SCHOOL = {
           "seconds": 208,
           "video": {
             "name": "U2-04.mp4",
-            "size": 18557815,
-            "sha256": "c4a797489ddf3402116b75c06617d5952b377c510e26f89e1f96bc944ce59aac",
-            "did": "fb40de91a611dd989030a8e14213bb0c08c54c87f728f94fb6826b589a2ccd97"
+            "size": 18018487,
+            "sha256": "754d908bfe28865193366f7369d50192f0e36de83321747b6ed40df6afb8aa3d",
+            "did": "6494540556c7b988343df67ba26eeae9c397db03b593c282cdea06edadeca9f2"
           },
           "cover": {
             "name": "U2-04-cover.png",
