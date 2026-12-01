@@ -84,7 +84,8 @@ export const RELEASE_FAMILIES = [
                         'Announcements in teams and rooms, and a Todo pane with everything waiting for your answer.',
                         'Publish: a Following tab; Carve free text into an OP_RETURN; token logos; one QR page; sign a file.',
                         'A vault with a single main FID opens it straight after the password.',
-                        'Fixes: spent inputs and spent change no longer sit in Pending; key requests from new members are answered.'
+                        'Fixes: spent inputs and spent change no longer sit in Pending; key requests from new members are answered.',
+                        'Build 10: a backup with one damaged object is read past it instead of stopping there.'
                     ],
                     zh: [
                         '简体中文，跟随系统或在设置中选择；所有控件放大一号。',
@@ -92,12 +93,13 @@ export const RELEASE_FAMILIES = [
                         '团队和房间公告，以及列出所有待你回应事项的“待办”面板。',
                         '发布：新增“关注”页；刻字：把任意文本写入 OP_RETURN；通证图标；统一的二维码页面；可为文件签名。',
                         '保险库中只有一个主 FID 时，输入密码后直接进入。',
-                        '修复：已花费的输入和找零不再一直停留在“待确认”；新成员的密钥请求会得到回应。'
+                        '修复：已花费的输入和找零不再一直停留在“待确认”；新成员的密钥请求会得到回应。',
+                        '第 10 版：备份文件中某个对象损坏时，跳过它继续读取后面的内容。'
                     ]
                 },
                 assets: [
-                    { name: 'Freer-0.8.dmg', size: 19874432, sha256: 'e43a0a0eeb9f4470949986513ebc69768e0ffbf383f932f0be440b1aa7087d43' },
-                    { name: 'DIDS.sig.json', size: 550, sha256: '88954a1abb96f40b15a2d24a0635879b92b3b82e861d1ba78b44c1caddeeb98a',
+                    { name: 'Freer-0.8.dmg', size: 19875557, sha256: '232ed4dfe2de7e91f16933309a0871a1e3034be93feb4944ac7f90a734d58527' },
+                    { name: 'DIDS.sig.json', size: 550, sha256: '39b81dfbb48477e64e36d148f4271abb694863862474ac3d53d7236bafc37f6b',
                       label: { en: 'Signed DID list (FJYN3D7x…): paste into Freer, Tools → Verify', zh: '签名的 DID 清单（FJYN3D7x…）：粘贴到飞人“工具 → 验签”' } }
                 ]
             }
