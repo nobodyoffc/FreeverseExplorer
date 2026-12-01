@@ -214,8 +214,8 @@ export const RELEASE_FAMILIES = [
                 },
                 signedWith: 'android',
                 assets: [
-                    { name: 'MyCoins-v0.1.4.apk', size: 93782158, sha256: 'f2eff9e96d1b7cf17738ff5a5f3273ad6c5041306c3be5c49529fd60ca18cba4' },
-                    { name: 'DIDS.sig.json', size: 547, sha256: 'f66837cba9d8500611a5da40ea5ec4b2d413990da7f72d417290e424593f4207',
+                    { name: 'MyCoins-v0.1.4.apk', size: 93786254, sha256: '64086b9af3c8896864d2cafd1cc5dc7e53d2eb815fcc617518cfc6338cf2d70f' },
+                    { name: 'DIDS.sig.json', size: 547, sha256: '44ca32ef1ae460102cb1b28dc259afbae048f83e1dbe9cbabb448ea4dcf81fe6',
                       label: { en: 'Signed DID list (FJYN3D7x…): paste into Freer, Tools → Verify', zh: '签名的 DID 清单（FJYN3D7x…）：粘贴到飞人“工具 → 验签”' } }
                 ]
             },
