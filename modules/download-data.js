@@ -396,9 +396,9 @@ export const RELEASE_FAMILIES = [
                 platform: 'server',
                 title: 'Freeverse Explorer',
                 repo: 'FreeverseExplorer',
-                version: '1.1',
-                tag: 'v1.1',
-                date: '2026-11-01',
+                version: '1.2',
+                tag: 'v1.2',
+                date: '2026-12-01',
                 prerelease: false,
                 requirements: {
                     en: 'Tomcat 9+. Unzip into Tomcat\'s webapps directory: it unpacks as ROOT and must be served at /. Restart Tomcat afterwards.',
@@ -410,24 +410,24 @@ export const RELEASE_FAMILIES = [
                 },
                 changes: {
                     en: [
-                        'School (学堂): a page that plays the Freer School videos, with each episode\'s download and DID.',
-                        'Downloads are served from this site, mirrored from GitHub and checked by SHA-256, with GitHub as a fallback.',
-                        'Published works show where they can be downloaded (locas), and texts, sounds and videos show their cover.',
-                        'Labels for Format and Deleted; the app list shows each app\'s OS.'
+                        'Downloads: every current release with its signed DID list; each file\'s DID beside its SHA-256; app icons; a Videos filter.',
+                        'Token detail shows the deployer\'s logo (FEIP20 cover).',
+                        'Image, Sound, Statement and Video pages get titles; an Image page shows the image, checked against its DID.',
+                        'Detail pages fetch from the server in use. School episodes re-exported with the new app icons.'
                     ],
                     zh: [
-                        '学堂：播放飞人学堂视频的页面，附每集的下载和 DID。',
-                        '下载文件由本站提供（从 GitHub 镜像并按 SHA-256 校验），GitHub 为备用。',
-                        '已发布作品显示下载位置（locas），文本、声音和视频显示封面。',
-                        '新增“格式”和“已删除”标签；应用列表显示各应用的系统。'
+                        '下载：列出所有当前版本及其签名的 DID 清单；每个文件的 DID 显示在 SHA-256 旁；应用图标；视频筛选。',
+                        '通证详情显示部署者的图标（FEIP20 cover）。',
+                        '图片、声音、声明和视频页面新增标题；图片页显示图片本身，并按其 DID 校验。',
+                        '详情页从当前使用的服务器获取数据。学堂视频用新应用图标重新导出。'
                     ]
                 },
                 assets: [
-                    { name: 'FreeverseExplorer.zip', size: 520642, sha256: 'a03f474a1b2b9e7502a970ce06326e4cc2d6dcb15e7d78d3a096ece73a544c3f',
+                    { name: 'FreeverseExplorer.zip', size: 598342, sha256: '53f992ffbbebb6ede3ee20bb846eed1040e343e5c87c82d05f207c93f287c906',
                       label: { en: 'The explorer web app: unzip into Tomcat webapps', zh: '浏览器网页应用：解压到 Tomcat 的 webapps 目录' } },
-                    { name: 'SHA256SUMS', size: 88, sha256: '696fc0679fbef0b2137dc17c7ba515837c8113f15e047dd2da67d900cad9f0ee',
+                    { name: 'SHA256SUMS', size: 88, sha256: '566e402f8f1a91ee75d7f949b48fec18abc6d2d14bfc28af430deaaf7d1e7efe',
                       label: { en: 'Checksums: shasum -a 256 -c SHA256SUMS', zh: '校验文件：shasum -a 256 -c SHA256SUMS' } },
-                    { name: 'DIDS.sig.json', size: 654, sha256: '9b9ecca8d04302aea3fd5acf9eceafca455d6911f12daad0b08c295a9df79a3a',
+                    { name: 'DIDS.sig.json', size: 654, sha256: '951513b7abfe79cf08ef51a9b9b32772bcb17383a1cc99ca691f01fe48c644dc',
                       label: { en: 'Signed DID list (FJYN3D7x…): paste into Freer, Tools → Verify', zh: '签名的 DID 清单（FJYN3D7x…）：粘贴到飞人“工具 → 验签”' } }
                 ]
             }
