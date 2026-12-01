@@ -28,41 +28,39 @@ export const RELEASE_FAMILIES = [
                 platform: 'android',
                 title: 'Freer for Android',
                 repo: 'Freer',
-                version: '3.4.0',
-                tag: 'v3.4.0',
-                date: '2026-10-30',
+                version: '3.5.0',
+                tag: 'v3.5.0',
+                date: '2026-12-01',
                 prerelease: false,
                 requirements: { en: 'Android 9.0 (API 28) or newer', zh: 'Android 9.0（API 28）或更高版本' },
                 notice: {
-                    en: 'Proofs and tokens follow the new FEIP rules: proof issues and transfers made with 3.3.0 or earlier are ignored, so upgrade before issuing or transferring proofs. From 3.2.2 or 3.3.0: installs in place, keys and data stay. From 3.1.1 or earlier: uninstall first, which erases the keys and data on the device; export your private keys, CIDs and secrets before uninstalling.',
-                    zh: '存证和通证遵循新的 FEIP 规则：3.3.0 及更早版本发出的存证签发和转让会被忽略，请先升级再签发或转让存证。从 3.2.2 或 3.3.0 升级：直接覆盖安装，密钥和数据保留。从 3.1.1 或更早版本升级：必须先卸载，卸载会清除设备上的密钥和数据；卸载前请先导出私钥、CID 和秘密。'
+                    en: 'From 3.2.2, 3.3.0 or 3.4.0: installs in place, keys and data stay. From 3.1.1 or earlier: uninstall first, which erases the keys and data on the device; export your private keys, CIDs and secrets before uninstalling.',
+                    zh: '从 3.2.2、3.3.0 或 3.4.0 升级：直接覆盖安装，密钥和数据保留。从 3.1.1 或更早版本升级：必须先卸载，卸载会清除设备上的密钥和数据；卸载前请先导出私钥、CID 和秘密。'
                 },
                 changes: {
                     en: [
-                        'Proofs: issue to a first owner, a history page per proof, hidden proofs on their own page.',
-                        'Tokens: closed tokens move to a read-only Closed page; history shows issueTo / transferTo as FID and amount.',
-                        'Mail is now Cmail (Crypto Mail); reply heads show the original\'s time; notice fees in F, default sending limit 1 F.',
-                        'Multisig: sign until there are enough signatures, then Send; merge several signed JSONs; at most 15 members.',
-                        'Backups: a random export password is 128 bits, not written into the export, and shown once; exports carry no key name.',
-                        'Servants: recover a prikey from the master\'s declaration record.',
-                        'Create TX: lock days convert to block heights; locked outputs fixed.',
-                        'Fixes: a crash on symkey receipt in Chinese, balance after send, stale managers after a login, Cmail badge after background sync.'
+                        'Text, Image and Video: publish works with covers, a Following tab, drafts, ratings and chain search; videos play in the app.',
+                        'Edit or withdraw your own chat messages for 10 minutes after sending.',
+                        'Reply with a quote, and @mention people in groups. Teams and rooms get announcements that members confirm.',
+                        'The owner is prompted to rotate a team\'s key after members leave. Mark All Read in Talk, Team, Room and Square.',
+                        'A single identity opens straight after the password; bottom-bar buttons show their names.',
+                        'Tokens: a logo published with the deploy, and a holders page. Calls show who is calling.',
+                        'Hash tool: Argon2id in place of SHA1. New launcher icon: the Freecash ƒ.'
                     ],
                     zh: [
-                        '存证：可签发给首位所有者，每个存证有历史页，已隐藏的存证单独成页。',
-                        '通证：已关闭的通证移入只读的“已关闭”页；历史以 FID 和数量显示 issueTo / transferTo。',
-                        '邮件更名为密信（Cmail）；回复头显示原信时间；通知费以 F 显示，默认发送上限 1 F。',
-                        '多签：签名数足够后再发送；可合并多个已签名 JSON；成员最多 15 个。',
-                        '备份：随机导出密码为 128 位，不写入导出数据，只显示一次；导出数据不含密钥名。',
-                        '仆从：可从主 FID 的声明记录恢复私钥。',
-                        '创建交易：锁定天数换算为区块高度；修复锁定输出。',
-                        '修复：中文环境收到对称密钥时崩溃、发送后余额、登录后沿用旧身份的管理器、后台同步后密信角标未刷新。'
+                        '文本、图片与视频：发布带封面的作品，有“关注”页、草稿、评分和链上搜索；视频可在应用内播放。',
+                        '发送后 10 分钟内可编辑或撤回自己的聊天消息。',
+                        '引用回复，并可在群组中 @提及成员。团队和房间新增公告，成员需确认。',
+                        '成员离开后提示团队所有者轮换密钥。聊、团队、房间和广场的“更多”菜单新增“全部已读”。',
+                        '只有一个身份时输入密码后直接进入；底栏按钮下方显示名称。',
+                        '通证：部署时发布图标，新增持有人页面。来电显示呼叫方信息。',
+                        '哈希工具：用 Argon2id 取代 SHA1。新启动图标：Freecash ƒ。'
                     ]
                 },
                 signedWith: 'android',
                 assets: [
-                    { name: 'Freer-3.4.0.apk', size: 54844820, sha256: '3c8860392ff23eccc7565ec1de0cc95c7bd79a486f11e18b26b1f1a66c4a471a' },
-                    { name: 'DIDS.sig.json', size: 538, sha256: '1b21d94567a6383a2163c6a0bcee5fe6bd981d71c129d64b01261790cf09f4d9',
+                    { name: 'Freer-3.5.0.apk', size: 55292125, sha256: '25baac96d1b309590a795d2d1706aa8958a6f147a20961a650e43ca222852917' },
+                    { name: 'DIDS.sig.json', size: 538, sha256: '410b224d41b0a2a724b2b5450b9d70dacbc06174dbf15278e521ee385c8a6103',
                       label: { en: 'Signed DID list (FJYN3D7x…): paste into Freer, Tools → Verify', zh: '签名的 DID 清单（FJYN3D7x…）：粘贴到飞人“工具 → 验签”' } }
                 ]
             },
@@ -70,32 +68,36 @@ export const RELEASE_FAMILIES = [
                 platform: 'mac',
                 title: 'Freer for macOS',
                 repo: 'freer-mac',
-                version: '0.7',
-                tag: 'v0.7',
-                date: '2026-11-01',
+                version: '0.8',
+                tag: 'v0.8',
+                date: '2026-12-01',
                 prerelease: true,
                 requirements: { en: 'macOS 14.0 or later, Apple silicon only', zh: 'macOS 14.0 或更高版本，仅支持 Apple 芯片' },
                 notice: {
-                    en: 'Developer ID signed and notarized by Apple. Covers need a server running FeipParser v0.4.2.',
-                    zh: '已使用 Developer ID 签名并通过 Apple 公证。封面功能需要服务器运行 FeipParser v0.4.2。'
+                    en: 'Developer ID signed and notarized by Apple.',
+                    zh: '已使用 Developer ID 签名并通过 Apple 公证。'
                 },
                 changes: {
                     en: [
-                        'Covers: texts, sounds and videos can show one of your images as a cover, or a new image published with the work under one approval; readers show it.',
-                        'Release Sync publishes a release\'s texts, images, sounds and videos (FVEP11 works), images first so works can name them as covers.',
-                        'Release Sync keeps repo folders per identity instead of sharing one list across vaults and FIDs.',
-                        'Release Sync scans again after a run and while carves are pending, and says so when the server cannot confirm them.'
+                        'Simplified Chinese, following the system or chosen in Settings; every control one size up.',
+                        'Edit or withdraw your own chat messages for 10 minutes; reply with a quote and @mention people in groups.',
+                        'Announcements in teams and rooms, and a Todo pane with everything waiting for your answer.',
+                        'Publish: a Following tab; Carve free text into an OP_RETURN; token logos; one QR page; sign a file.',
+                        'A vault with a single main FID opens it straight after the password.',
+                        'Fixes: spent inputs and spent change no longer sit in Pending; key requests from new members are answered.'
                     ],
                     zh: [
-                        '封面：文本、声音和视频可以用你的一张图片作封面，或与作品一起发布一张新图片（一次批准）；阅读时显示封面。',
-                        '发布同步可发布一次发布中的文本、图片、声音和视频（FVEP11 作品），先发布图片，作品可将其作为封面。',
-                        '发布同步的仓库文件夹按身份分别保存，不再在各保险库和 FID 之间共用。',
-                        '发布同步在运行后及有待确认的刻写时自动重新扫描；服务器无法确认时会提示。'
+                        '简体中文，跟随系统或在设置中选择；所有控件放大一号。',
+                        '发送后 10 分钟内可编辑或撤回自己的消息；可引用回复，并在群组中 @提及成员。',
+                        '团队和房间公告，以及列出所有待你回应事项的“待办”面板。',
+                        '发布：新增“关注”页；刻字：把任意文本写入 OP_RETURN；通证图标；统一的二维码页面；可为文件签名。',
+                        '保险库中只有一个主 FID 时，输入密码后直接进入。',
+                        '修复：已花费的输入和找零不再一直停留在“待确认”；新成员的密钥请求会得到回应。'
                     ]
                 },
                 assets: [
-                    { name: 'Freer-0.7.dmg', size: 18742342, sha256: '8e106bdb5010268909e979b546034e3318ff2ccbec52a3dcff035a1db1888a26' },
-                    { name: 'DIDS.sig.json', size: 550, sha256: '3050d9a886c762f7f94c40421b129905e42702e5de8b27418f8c4c462dd35283',
+                    { name: 'Freer-0.8.dmg', size: 19874432, sha256: 'e43a0a0eeb9f4470949986513ebc69768e0ffbf383f932f0be440b1aa7087d43' },
+                    { name: 'DIDS.sig.json', size: 550, sha256: '88954a1abb96f40b15a2d24a0635879b92b3b82e861d1ba78b44c1caddeeb98a',
                       label: { en: 'Signed DID list (FJYN3D7x…): paste into Freer, Tools → Verify', zh: '签名的 DID 清单（FJYN3D7x…）：粘贴到飞人“工具 → 验签”' } }
                 ]
             }
@@ -114,9 +116,9 @@ export const RELEASE_FAMILIES = [
                 platform: 'android',
                 title: 'Safe for Android',
                 repo: 'Safe',
-                version: '2.5',
-                tag: 'v2.5',
-                date: '2026-10-30',
+                version: '2.5.1',
+                tag: 'v2.5.1',
+                date: '2026-12-01',
                 prerelease: false,
                 requirements: { en: 'Android 9 (API 28) or later', zh: 'Android 9（API 28）或更高版本' },
                 notice: {
@@ -125,22 +127,18 @@ export const RELEASE_FAMILIES = [
                 },
                 changes: {
                     en: [
-                        'A random export password is 128 bits and is not written into the export: it is shown once, as text and QR code, and the dialog closes only after you confirm you saved it.',
-                        'Backups and password ciphers carry no key name, so a copy of the file no longer allows quick password guessing.',
-                        'Adding keys is one Import Keys screen, as in Freer.',
-                        'Fixes: import reports the number of keys saved; more dialogs in Chinese; the TOTP code shrinks to fit.'
+                        'A new icon: the 密签 logo in iron on champagne gold, the same as Safe for macOS and iOS.',
+                        'No other changes since 2.5.'
                     ],
                     zh: [
-                        '随机导出密码为 128 位，且不写入导出数据：只显示一次（文本和二维码），确认已保存后对话框才会关闭。',
-                        '备份和密码密文不再含密钥名，拿到文件的人无法借此快速猜测密码。',
-                        '添加密钥合并为一个“导入密钥”界面，与 Freer 一致。',
-                        '修复：导入时报告已保存的密钥数；更多对话框已译为中文；TOTP 验证码会缩小以完整显示。'
+                        '新图标：香槟金底上的铁色“密签”标志，与 macOS 和 iOS 版 Safe 相同。',
+                        '除此之外与 2.5 相同。'
                     ]
                 },
                 signedWith: 'android',
                 assets: [
-                    { name: 'Safe-2.5.apk', size: 48893301, sha256: '5c467e1b7ee842861935e3255ab58a3d997cb1da9f4f761be5b01027e8d78833' },
-                    { name: 'DIDS.sig.json', size: 526, sha256: '1784d1cc93989884d096ac167870fb03c16b5f4f20ff72d28b08ca276132a5be',
+                    { name: 'Safe-2.5.1.apk', size: 49019874, sha256: '9f5d1e20df748b9e6ac5bca2d8456b556241dee4bdca2bcd5956402abbcd5d15' },
+                    { name: 'DIDS.sig.json', size: 534, sha256: '88603fd3084907a83b3b61eddf40434f5f2a482ab9e5fa256fbb19b127046b32',
                       label: { en: 'Signed DID list (FJYN3D7x…): paste into Freer, Tools → Verify', zh: '签名的 DID 清单（FJYN3D7x…）：粘贴到飞人“工具 → 验签”' } }
                 ]
             },
@@ -148,9 +146,9 @@ export const RELEASE_FAMILIES = [
                 platform: 'mac',
                 title: 'Safe for macOS',
                 repo: 'SafeForMac',
-                version: '1.1.1',
-                tag: 'v1.1.1',
-                date: '2026-10-30',
+                version: '1.2.0',
+                tag: 'v1.2.0',
+                date: '2026-12-01',
                 prerelease: false,
                 requirements: { en: 'macOS 11 or later, Apple silicon (M1 or later)', zh: 'macOS 11 或更高版本，Apple 芯片（M1 及以上）' },
                 notice: {
@@ -159,19 +157,21 @@ export const RELEASE_FAMILIES = [
                 },
                 changes: {
                     en: [
-                        'A random export password is 128 bits and is not written into the export: it is shown once, as text and QR code, and the window stays open until you confirm you saved it.',
-                        'Exports carry no key name, so a copy of the file no longer allows quick password guessing.',
-                        'Reads key and secret backups from Android Safe 2.5; older backups still import.'
+                        'Chinese when macOS is set to Chinese.',
+                        'One Import keys dialog replaces the separate ones, as in Android Safe 2.5, and says when a backup is encrypted.',
+                        'Input phrase stretches a phrase with Argon2id; Random keys and Find a nice FID; Security guidelines in Tools.',
+                        'A new icon: the 密签 logo on champagne gold.'
                     ],
                     zh: [
-                        '随机导出密码为 128 位，且不写入导出数据：只显示一次（文本和二维码），确认已保存后窗口才会关闭。',
-                        '导出数据不再含密钥名，拿到文件的人无法借此快速猜测密码。',
-                        '可读取 Android Safe 2.5 的密钥和秘密备份；旧备份仍可导入。'
+                        'macOS 设为中文时显示中文。',
+                        '一个“导入密钥”对话框取代原先的多个对话框（与 Android Safe 2.5 一致），并提示备份是否已加密。',
+                        '输入密语时用 Argon2id 拉伸；新增“随机密钥”和“寻找靓号 FID”；工具中新增“安全指南”。',
+                        '新图标：香槟金底上的“密签”标志。'
                     ]
                 },
                 assets: [
-                    { name: 'Safe-1.1.1.dmg', size: 183796325, sha256: 'a6b533ddd6f0cec53aebafd66233a83d281868a24005ab2f82539a4bf37fa298' },
-                    { name: 'DIDS.sig.json', size: 556, sha256: '1f5770b6c18504581c9d6084c0f401b6f7063379e0571353ff102f25e52d2567',
+                    { name: 'Safe-1.2.0.dmg', size: 184467988, sha256: '17db39999e36bdebbc4fcb9cbb845a680f1182703f2041f7465431db66c9007c' },
+                    { name: 'DIDS.sig.json', size: 556, sha256: '016a5237729d9b1b4a70932272b9274e257e20f7d6e5cde2331705f885d6588c',
                       label: { en: 'Signed DID list (FJYN3D7x…): paste into Freer, Tools → Verify', zh: '签名的 DID 清单（FJYN3D7x…）：粘贴到飞人“工具 → 验签”' } }
                 ]
             }
@@ -190,63 +190,69 @@ export const RELEASE_FAMILIES = [
                 platform: 'android',
                 title: 'MyCoins for Android',
                 repo: 'MyCoins',
-                version: '0.1.2',
-                tag: 'v0.1.2',
-                date: '2026-10-07',
+                version: '0.1.4',
+                tag: 'v0.1.4',
+                date: '2026-12-01',
                 prerelease: false,
                 requirements: null,
                 notice: null,
                 changes: {
                     en: [
-                        'Private key backup tracking and reminders.',
-                        'Choice of KDF for phrase-generated keys, QR scanning on Send, and Back/backup UI fixes (from v0.1.1).',
-                        'Signed with the Freer release key (APK Signature Scheme v2 + v3).'
+                        'Screenshots are blocked only on screens that show or take a secret (login, keys, Send\'s password prompt); the recent-apps thumbnail stays blank on Android 13+.',
+                        'Swaps are tracked until they complete, from on-chain data; amounts ending in 111, 222 or 999 are refused.',
+                        'Addresses with more than 200 FCH cashes show their full balance and can spend all of them.',
+                        'FCH history shows sent payments with fee and confirmations, newest first.',
+                        'Fix: typed characters did not reach the login password field on some phones.'
                     ],
                     zh: [
-                        '私钥备份状态跟踪与提醒。',
-                        '密语生成私钥可选择 KDF，发送页支持扫码，修复返回与备份界面问题（自 v0.1.1）。',
-                        '使用 Freer 发布密钥签名（APK 签名方案 v2 + v3）。'
+                        '仅在显示或输入密钥的界面（登录、密钥、发送时的密码框）禁止截图；Android 13 及以上的最近任务缩略图保持空白。',
+                        '兑换交易根据链上数据跟踪至完成；拒绝以 111、222 或 999 结尾的金额。',
+                        '超过 200 个 FCH 现金的地址显示完整余额，并可花费全部现金。',
+                        'FCH 历史显示发出的付款及其手续费和确认数，最新的在前。',
+                        '修复：部分手机上登录密码框收不到输入的字符。'
                     ]
                 },
                 signedWith: 'android',
                 assets: [
-                    { name: 'MyCoins-v0.1.2.apk', size: 93761678, sha256: '316ca745965b960b353ecc9a1abe58f0a6ef5d4cb7de0b35f8cc34d6bd4b64d6' }
+                    { name: 'MyCoins-v0.1.4.apk', size: 93782158, sha256: 'f2eff9e96d1b7cf17738ff5a5f3273ad6c5041306c3be5c49529fd60ca18cba4' },
+                    { name: 'DIDS.sig.json', size: 547, sha256: 'f66837cba9d8500611a5da40ea5ec4b2d413990da7f72d417290e424593f4207',
+                      label: { en: 'Signed DID list (FJYN3D7x…): paste into Freer, Tools → Verify', zh: '签名的 DID 清单（FJYN3D7x…）：粘贴到飞人“工具 → 验签”' } }
                 ]
             },
             {
                 platform: 'mac',
                 title: 'MyCoins for macOS',
                 repo: 'MycoinsForMac',
-                version: '0.1.4',
-                tag: 'v0.1.4',
-                date: '2026-10-06',
+                version: '0.1.5',
+                tag: 'v0.1.5',
+                date: '2026-12-01',
                 prerelease: false,
                 requirements: { en: 'macOS 11 Big Sur or later', zh: 'macOS 11 Big Sur 或更高版本' },
                 notice: {
-                    en: 'Signed with Developer ID and notarized by Apple: opens normally on first launch. If you installed v0.1.3, replace it with this version.',
-                    zh: '已使用 Developer ID 签名并通过 Apple 公证，首次启动即可正常打开。如已安装 v0.1.3，请用此版本替换。'
+                    en: 'Signed with Developer ID and notarized by Apple: opens normally on first launch.',
+                    zh: '已使用 Developer ID 签名并通过 Apple 公证，首次启动即可正常打开。'
                 },
                 changes: {
                     en: [
-                        'Signed with Developer ID, notarized, and the ticket stapled to each DMG.',
-                        'Hardened runtime with a camera entitlement so QR scanning still works.',
-                        'No functional changes since v0.1.3: wallet core, balances, sending, private key backup, QR scanning.'
+                        'Language setting: System, English or 中文.',
+                        'Swaps are tracked until they complete, from on-chain data; amounts ending in 111, 222 or 999 are refused.',
+                        'ETH and ERC-20 signing fixed (about half of transactions were rejected); fee and API fixes from Android.',
+                        'Fixes: empty transaction history; dragging the window by its title strip.'
                     ],
                     zh: [
-                        '使用 Developer ID 签名并公证，公证票据已附加到每个 DMG。',
-                        '启用强化运行时，并授予相机权限以保证扫码可用。',
-                        '功能与 v0.1.3 相同：钱包核心、余额、发送、私钥备份、二维码扫描。'
+                        '语言设置：跟随系统、English 或中文。',
+                        '兑换交易根据链上数据跟踪至完成；拒绝以 111、222 或 999 结尾的金额。',
+                        '修复 ETH 和 ERC-20 签名（约一半交易曾被拒绝）；同步 Android 版的手续费和接口修复。',
+                        '修复：交易历史为空；可再次拖动窗口标题栏。'
                     ]
                 },
                 assets: [
-                    {
-                        name: 'MyCoins_0.1.4_universal.dmg', size: 9689521, sha256: '4f94b6c00fe902f78188db42f6e88c97fcc3647e9c2b4f82eacc08ce94d71b6c',
-                        label: { en: 'All Macs (Intel + Apple silicon)', zh: '所有 Mac（Intel + Apple 芯片）' }
-                    },
-                    {
-                        name: 'MyCoins_0.1.4_aarch64.dmg', size: 4983475, sha256: '3ad3bc75e0cf34d9f9017236c91f2fc45e35765f821b3ca7ecf61c9eb7024410',
-                        label: { en: 'Apple silicon only, smaller', zh: '仅 Apple 芯片，体积更小' }
-                    }
+                    { name: 'MyCoins_0.1.5_universal.dmg', size: 9700438, sha256: '3700a3ab008d723abdfaa5937430ddb429f49b81e640005be8b2f972e7f64c76',
+                      label: { en: 'All Macs (Intel + Apple silicon)', zh: '所有 Mac（Intel + Apple 芯片）' } },
+                    { name: 'MyCoins_0.1.5_aarch64.dmg', size: 5005512, sha256: 'a571502d1291e0fc511f0d756c61922875a9c43908182ec307ca8720e0a40638',
+                      label: { en: 'Apple silicon only, smaller', zh: '仅 Apple 芯片，体积更小' } },
+                    { name: 'DIDS.sig.json', size: 671, sha256: 'bca0dde2f02104a3eb8eadf17f8bcb88c2b2aac983d87d36c559e7ba9d02e4ac',
+                      label: { en: 'Signed DID list (FJYN3D7x…): paste into Freer, Tools → Verify', zh: '签名的 DID 清单（FJYN3D7x…）：粘贴到飞人“工具 → 验签”' } }
                 ]
             }
         ]
@@ -264,55 +270,61 @@ export const RELEASE_FAMILIES = [
                 platform: 'android',
                 title: 'EasyQR for Android',
                 repo: 'EasyQR',
-                version: '2.3',
-                tag: 'v2.3',
-                date: '2026-10-06',
+                version: '2.3.1',
+                tag: 'v2.3.1',
+                date: '2026-12-01',
                 prerelease: false,
                 requirements: null,
                 notice: {
-                    en: 'Signed with a new release key: uninstall 2.2 first, then install this APK.',
-                    zh: '使用新的发布密钥签名：请先卸载 2.2，再安装此 APK。'
+                    en: 'Installs over 2.3. Coming from 2.2, uninstall it first: it was signed with a different key.',
+                    zh: '可直接覆盖安装 2.3。从 2.2 升级时请先卸载：2.2 使用的是另一个签名密钥。'
                 },
                 changes: {
                     en: [
-                        'QR scanning uses ZXing + CameraX instead of ML Kit: the APK shrank from 29 MB to 6 MB.',
-                        'Signed by the same signer as Freer and Safe.'
+                        'A new app icon, the same as EasyQR for iOS and ScanQR for macOS.',
+                        'No other changes since 2.3.'
                     ],
                     zh: [
-                        '扫码改用 ZXing + CameraX 替代 ML Kit，安装包从 29 MB 缩小到 6 MB。',
-                        '与 Freer、Safe 使用同一签名者。'
+                        '新应用图标，与 iOS 版 EasyQR 和 macOS 版 ScanQR 相同。',
+                        '除此之外与 2.3 相同。'
                     ]
                 },
                 signedWith: 'android',
                 assets: [
-                    { name: 'easy-qr-2.3.apk', size: 6089456, sha256: '4647298873f11a0ec92ddc771f5d1a43fc309d240f2d18aac52b68f5b8ca7094' }
+                    { name: 'easy-qr-2.3.1.apk', size: 6064348, sha256: 'a75d418a636fce12379e923b794c524f623a2565985357c70564f32fe5a49104' },
+                    { name: 'DIDS.sig.json', size: 543, sha256: 'c4d67c700a428e4f4d932a29955941424a5e38396ba8de565589ec60af2853dc',
+                      label: { en: 'Signed DID list (FJYN3D7x…): paste into Freer, Tools → Verify', zh: '签名的 DID 清单（FJYN3D7x…）：粘贴到飞人“工具 → 验签”' } }
                 ]
             },
             {
                 platform: 'mac',
                 title: 'ScanQR for macOS',
                 repo: 'scanqr',
-                version: '1.0',
-                tag: 'v1.0',
-                date: '2026-09-03',
+                version: '1.1',
+                tag: 'v1.1',
+                date: '2026-12-01',
                 prerelease: false,
                 requirements: { en: 'macOS 13 or later, Intel and Apple silicon', zh: 'macOS 13 或更高版本，支持 Intel 与 Apple 芯片' },
                 notice: {
-                    en: 'Not notarized: approve the first launch once (macOS 15+: System Settings → Privacy & Security → Open Anyway; macOS 14 and earlier: Control-click → Open). No Apple ID needed.',
-                    zh: '未经公证：首次打开需放行一次（macOS 15+：系统设置 → 隐私与安全性 → 仍要打开；macOS 14 及以下：按住 Control 点按 → 打开）。无需 Apple ID。'
+                    en: 'Developer ID signed and notarized by Apple: opens with no warning.',
+                    zh: '已使用 Developer ID 签名并通过 Apple 公证，打开时没有警告。'
                 },
                 changes: {
                     en: [
-                        'Universal binary: Apple silicon (arm64) + Intel (x86_64).',
-                        'Signed with Developer ID; camera is used only to read QR codes.'
+                        'Notarized by Apple: opens with no Gatekeeper warning.',
+                        'A new app icon, the same as EasyQR.',
+                        'Universal binary: Apple silicon (arm64) + Intel (x86_64).'
                     ],
                     zh: [
-                        '通用二进制：Apple 芯片（arm64）+ Intel（x86_64）。',
-                        '使用 Developer ID 签名；相机仅用于读取二维码。'
+                        '已通过 Apple 公证：打开时不再有系统拦截提示。',
+                        '新应用图标，与 EasyQR 相同。',
+                        '通用二进制：Apple 芯片（arm64）+ Intel（x86_64）。'
                     ]
                 },
                 assets: [
-                    { name: 'ScanQR-1.0-universal.dmg', size: 388226, sha256: '935db18b09345ed3778395906d77880a717f35dc7425e90b39fa719a006633eb' }
+                    { name: 'ScanQR-1.1-universal.dmg', size: 678912, sha256: '2a0cea3d1f89a9f9a32e30cd167a53a38d855f0c3f23bf9cad5fa7e390747bdf' },
+                    { name: 'DIDS.sig.json', size: 544, sha256: '1c0a92b5d589610f3fc0923d091e43805c134d6792cf6d10e959a615f61265d7',
+                      label: { en: 'Signed DID list (FJYN3D7x…): paste into Freer, Tools → Verify', zh: '签名的 DID 清单（FJYN3D7x…）：粘贴到飞人“工具 → 验签”' } }
                 ]
             }
         ]
@@ -329,52 +341,54 @@ export const RELEASE_FAMILIES = [
                 platform: 'server',
                 title: 'Freeverse',
                 repo: 'Freeverse',
-                version: '0.4.2',
-                tag: 'v0.4.2',
-                date: '2026-11-01',
+                version: '0.4.3',
+                tag: 'v0.4.3',
+                date: '2026-12-01',
                 prerelease: true,
                 requirements: {
                     en: 'Java 17+; ApipServer.war needs Tomcat 10+ (Jakarta Servlet); parsers and servers need Elasticsearch 8.8.0+. Run jars in an interactive terminal: they read the password from the console.',
                     zh: 'Java 17+；ApipServer.war 需要 Tomcat 10+（Jakarta Servlet）；解析器和服务端需要 Elasticsearch 8.8.0+。请在交互式终端中运行 jar，程序会从控制台读取密码。'
                 },
                 notice: {
-                    en: 'Upgrading FeipParser needs a full reparse (Start New Parse from file) to index the new cover field. Upgrade FapiServer and ApipServer at the same time: a v0.4.1 server cannot read texts, sounds and videos that carry a cover. From v0.3.1 or older, also rename config/FEIP_v2.1_settings.json to FEIP_settings.json.',
-                    zh: '升级 FeipParser 需要全量重新解析（Start New Parse from file），以索引新的 cover 字段。请同时升级 FapiServer 和 ApipServer：v0.4.1 的服务端读不了带封面的文本、声音和视频。从 v0.3.1 或更早版本升级时，还需将 config/FEIP_v2.1_settings.json 改名为 FEIP_settings.json。'
+                    en: 'After upgrading FchParser, run Repair Freer balances once from its menu. FeipParser rebuilds a statement index with a text publisher at first start; token covers and Nobody announcements already on chain are indexed only by a full reparse (Start New Parse from file). From v0.3.1 or older, also rename config/FEIP_v2.1_settings.json to FEIP_settings.json.',
+                    zh: '升级 FchParser 后，请在其菜单中运行一次“Repair Freer balances”。FeipParser 首次启动时会重建 publisher 为文本类型的 statement 索引；链上已有的通证封面和 Nobody 公告需全量重新解析（Start New Parse from file）才会被索引。从 v0.3.1 或更早版本升级时，还需将 config/FEIP_v2.1_settings.json 改名为 FEIP_settings.json。'
                 },
                 changes: {
                     en: [
-                        'FEIP21 Text, FEIP23 Sound and FEIP25 Video gain an optional cover: the imageId of a FEIP24 Image, so updating the Image changes the cover.',
-                        'FVEP11 Release: a section on works, so a release can register the texts, images, sounds and videos it publishes, with their covers.',
-                        'Servers skip index fields their classes do not know instead of failing the read, so a newer parser no longer breaks an older server\'s lookups.'
+                        'FchParser: fixes balances overstated when a tx spends a cash created later in the same block; Repair Freer balances corrects stored ones.',
+                        'MyCoins APIs: balances and UTXOs no longer cut off at 200 cashes; tx history includes sent payments, newest first.',
+                        'FEIP4 Nobody: anyone may announce a leaked key. FEIP20 Token: an optional cover as the token\'s logo.',
+                        'HAT from a published work and back; password bundles written as type 4; FapiServer --export/--import moves a server to a new host.'
                     ],
                     zh: [
-                        'FEIP21 文本、FEIP23 声音和 FEIP25 视频新增可选的 cover：一个 FEIP24 图片的 imageId，更新该图片即更换封面。',
-                        'FVEP11 发布：新增作品一节，发布时可登记其中的文本、图片、声音和视频及其封面。',
-                        '服务端遇到不认识的索引字段时跳过，不再整条读取失败，较新的解析器不再导致旧服务端查询出错。'
+                        'FchParser：修复同一区块中交易花费后面才创建的现金时余额被多算的问题；“Repair Freer balances”可修正已存储的余额。',
+                        'MyCoins 接口：余额和 UTXO 不再截断于 200 个现金；交易历史包含发出的付款，最新的在前。',
+                        'FEIP4 Nobody：任何人都可公告泄露的私钥。FEIP20 通证：可选的 cover 作为通证图标。',
+                        '可由已发布作品生成 HAT 并反向生成；密码包以类型 4 写入；FapiServer --export/--import 可把服务器迁移到新主机。'
                     ]
                 },
                 assets: [
-                    { name: 'FchParser.jar', size: 57817720, sha256: '7f18ac36d29813e983c8796a4e20408ae9e993f1d2c6009ec8e0a3d04972adcf',
+                    { name: 'FchParser.jar', size: 57933507, sha256: 'c896cd50de85f6c20ae9d8952b4c617ed2ab9823f1cf9cb7c7792011028a719b',
                       label: { en: 'Freecash chain parser: blocks, transactions, cash and inscriptions', zh: 'Freecash 链解析器：区块、交易、现金与刻字' } },
-                    { name: 'FeipParser.jar', size: 57897448, sha256: '0ea009952adb6fd47e02be3205c4a10bd1a1cc482bbd8c2d1a64a72955e0a447',
+                    { name: 'FeipParser.jar', size: 58012800, sha256: '6a7a5c38c0bca59864e24543baed6b5af3d8e469bc3c1fc0aeb3ad73fdfb3882',
                       label: { en: 'FEIP parser: identity, organization and social data', zh: 'FEIP 解析器：身份、组织与社交数据' } },
-                    { name: 'FapiServer.jar', size: 63170126, sha256: '9658bfdc1a4fae291e2c3c46fd0bb62485827de9094694f58f5bb1a9b36f5b03',
+                    { name: 'FapiServer.jar', size: 57810097, sha256: '204829da7758494c390123ab4fb63568ccefca0b15b4ed266a25f445bbdadf03',
                       label: { en: 'FAPI server: API provider for Freer over FUDP', zh: 'FAPI 服务端：基于 FUDP 为 Freer 提供 API' } },
-                    { name: 'FapiClient.jar', size: 63170126, sha256: '0543b1ee76a9ffe2732e066ec9ce07b45f1fc961bcf2efbc5ee59d66bdf246f5',
+                    { name: 'FapiClient.jar', size: 57810097, sha256: 'e1b144523edda3052b42626f43475b0da1b8cdca209fb0a875808977c624b22d',
                       label: { en: 'FAPI client', zh: 'FAPI 客户端' } },
-                    { name: 'ApipServer.war', size: 62195572, sha256: '34a26100800ed0cb0fdbfc2e157835369b7a25eb55fc3556f9b0a123428bd50e',
+                    { name: 'ApipServer.war', size: 62247071, sha256: 'ffc178f115e5279ecefc4e9c0898beb85ba0185760ecc9383d3c0fd4dcd5fd68',
                       label: { en: 'APIP server (web app) for the Freeverse explorer over HTTP', zh: 'APIP 服务端（Web 应用），通过 HTTP 为 Freeverse 浏览器提供 API' } },
-                    { name: 'ApipManager.jar', size: 57774122, sha256: 'f50d3a768e5df0f434b1059fe9f6759a87700f4cd48e1dee2ed6e61d32c9e379',
+                    { name: 'ApipManager.jar', size: 57947507, sha256: 'dd7d762c0e37ce9c95569f615d0f5b4d9312d304aabe7eb8a9162bf462758003',
                       label: { en: 'APIP manager: configure ApipServer before launching it', zh: 'APIP 管理器：启动 ApipServer 前配置参数' } },
-                    { name: 'ApipClient.jar', size: 57751373, sha256: '7ab394e60139e2fa907806cdb8e9e38d37cc6c12ee6bc381432d5a3724efe45d',
+                    { name: 'ApipClient.jar', size: 57860122, sha256: 'c52e4b47f05e8c2682a02e2fd40860c7b3e79e2a83d70530a2f84a3fbfccef31',
                       label: { en: 'APIP client', zh: 'APIP 客户端' } },
-                    { name: 'CryptoSign.jar', size: 63170124, sha256: 'f5a22d5d6346fac100d1417698dd8a62437847f92c6d85795744bad5093fc10f',
+                    { name: 'CryptoSign.jar', size: 57810095, sha256: '4e928adca47554bdd4aeae59684cb3b470187133086a21b39b2fcb62e2403f04',
                       label: { en: 'CryptoSign tool', zh: 'CryptoSign 工具' } },
-                    { name: 'FC-SDK.jar', size: 63170097, sha256: 'ed1345cc2fa23d0db09171fea4ccbe11d6bcfa38f23be47223f7bf8b60939fb6',
+                    { name: 'FC-SDK.jar', size: 57810068, sha256: '11c26efabaded7a3eb94c80f97517bad32d11c2eb3072ae48bfedbcdaed29edb',
                       label: { en: 'FC-JDK library with all dependencies', zh: '含全部依赖的 FC-JDK 库' } },
-                    { name: 'SHA256SUMS', size: 725, sha256: '1eb0d0f317102b94f0635d7af72fcd82e2555515fa3f1f9f276199d50d0aabeb',
+                    { name: 'SHA256SUMS', size: 725, sha256: 'e1fbe6abbf01ee5e24d4fe2ddd4edac106ef9058610bd020ffc38bf3c87e1ccf',
                       label: { en: 'Checksums: shasum -a 256 -c SHA256SUMS', zh: '校验文件：shasum -a 256 -c SHA256SUMS' } },
-                    { name: 'DIDS.sig.json', size: 1896, sha256: 'ff6cd326288c21fb964ebafcfe0c213c05594b87edc2bdc6c158bb9ea86d0a35',
+                    { name: 'DIDS.sig.json', size: 1896, sha256: '33be237bb162f70d8b303c42a3a078d2a9d14453192ba62f2718cf7c7d0c1182',
                       label: { en: 'Signed DID list (FJYN3D7x…): paste into Freer, Tools → Verify', zh: '签名的 DID 清单（FJYN3D7x…）：粘贴到飞人“工具 → 验签”' } }
                 ]
             },
@@ -434,11 +448,11 @@ export const OTHER_DOWNLOADS = [
     {
         title: { en: 'Protocols', zh: '协议文档' },
         files: [
-            { name: 'Protocols.zip', size: 584580, sha256: '9624cde7230999a89facf8a2a854488f2db5b4d0275d426189710cce97fb65e2',
-              href: 'https://github.com/nobodyoffc/Freeverse/releases/download/protocols-2026-11-01/Protocols.zip',
-              label: { en: 'Protocol specifications, 2026-11-01 (FAPI, FBP, FBSP, FEIP, FTSP, FUDP, FVEP, IM)', zh: '协议规范，2026-11-01（FAPI、FBP、FBSP、FEIP、FTSP、FUDP、FVEP、IM）' } },
-            { name: 'DIDS.sig.json', size: 567, sha256: '7b3e4ab404cfcfe075d3dea7c856caea6b4f8e6c2a1f4f0e61d31ad7636c97c5',
-              href: 'https://github.com/nobodyoffc/Freeverse/releases/download/protocols-2026-11-01/DIDS.sig.json',
+            { name: 'Protocols.zip', size: 598234, sha256: '11108adab2862112696774b370dc9aaa8dedbbca9e8dba56f1562d0b677d41aa',
+              href: 'https://github.com/nobodyoffc/Freeverse/releases/download/protocols-2026-12-01/Protocols.zip',
+              label: { en: 'Protocol specifications, 2026-12-01 (FAPI, FBP, FBSP, FEIP, FTSP, FUDP, FVEP, IM)', zh: '协议规范，2026-12-01（FAPI、FBP、FBSP、FEIP、FTSP、FUDP、FVEP、IM）' } },
+            { name: 'DIDS.sig.json', size: 567, sha256: '30a21b5946be18dbd1078ccf379853fbb3fae6cdd7f48b5fbe40123591a71a00',
+              href: 'https://github.com/nobodyoffc/Freeverse/releases/download/protocols-2026-12-01/DIDS.sig.json',
               label: { en: 'Signed DID list (FJYN3D7x…): paste into Freer, Tools → Verify', zh: '签名的 DID 清单（FJYN3D7x…）：粘贴到飞人“工具 → 验签”' } }
         ]
     }
