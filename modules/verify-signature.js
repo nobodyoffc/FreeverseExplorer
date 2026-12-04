@@ -1,6 +1,6 @@
 // Import required modules
 import { showToast } from './utils.js';
-import '../modules/api.js';  // Import API module
+import '../modules/api.js?v=1.2';  // Import API module
 
 // Initialize the page
 document.addEventListener('DOMContentLoaded', async () => {
