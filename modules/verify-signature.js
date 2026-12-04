@@ -105,7 +105,12 @@ function showVerifyError(message) {
 // Handle verify
 async function handleVerify() {
     const signatureInput = document.getElementById('signature-input');
-    const signature = signatureInput.value.trim();
+    let signature = signatureInput.value.trim();
+    // Drop shell-style wrapping quotes, e.g. '{"fid":...}', which the server can't parse
+    if (signature.length > 1 && /^(['"]).*\1$/s.test(signature) && !signature.startsWith('""')) {
+        const inner = signature.slice(1, -1).trim();
+        if (inner.startsWith('{')) signature = inner;
+    }
 
     if (!signature) {
         showVerifyError(window.strings[window.currentLanguage]?.inputError || 'Input Error');

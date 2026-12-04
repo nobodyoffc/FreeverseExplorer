@@ -85,7 +85,7 @@ const URL_TAIL = {
     DECODE_TX: '/sn18/decodeTx/v1',
     ADDRESSES: '/sn17/addresses/v1',
     ENCRYPT: '/sn17/encrypt/v1',
-    VERIFY: '/sn17/verify',
+    VERIFY: '/sn17/verify/v1',
     NODE_LIST: '/nodeList'
 };
 
