@@ -37,6 +37,7 @@ class Team {
         this.accounts = null;
         this.consensusId = null;
         this.desc = null;
+        this.logo = null;
         this.members = null;
         this.memberNum = null;
         this.exMembers = null;

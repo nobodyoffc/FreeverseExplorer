@@ -1,14 +1,14 @@
 // Import Token class
-import Token from '../entity/Token.js?v=20261105b';
+import Token from '../entity/Token.js?v=20261204a';
 import { getSearchConfig } from './search-config.js';
-import { renderTokenCoverRow, Picture, fetchImageRecord } from './locas.js?v=20261105c';
+import { renderLogoRow, Picture, fetchImageRecord } from './locas.js?v=20261204a';
 
 // Get the URL head from global API
 // Use a getter function to always get the current working server URL
 const getUrlHead = () => window.API.urlHead;
 const urlTail = window.API.URL_TAIL.TOKEN_BY_IDS;
 let loadingOverlay;
-// The Image a token's cover names, fetched once: undefined until then, null if none.
+// The Image a token's logo names, fetched once: undefined until then, null if none.
 let coverImage;
 // Its picture, loaded only when the Image passes the deployer check.
 let picture;
@@ -68,10 +68,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     const pageTitle = window.strings[window.currentLanguage].fieldNames.tokenDetail;
     document.title = `${headerTitle} - ${pageTitle}`;
     
-    // Display token details; the cover row follows once its Image is known.
+    // FEIP20 `logo` was named `cover` until 2026-12-04; an index built before then still says so.
+    if (tokenInstance.logo == null && tokenInstance.cover != null) tokenInstance.logo = tokenInstance.cover;
+    delete tokenInstance.cover;
+
+    // Display token details; the logo row follows once its Image is known.
     displayTokenDetails(tokenInstance);
-    if (tokenInstance.cover) {
-        coverImage = await fetchImageRecord(getUrlHead(), tokenInstance.cover);
+    if (tokenInstance.logo) {
+        coverImage = await fetchImageRecord(getUrlHead(), tokenInstance.logo);
         if (coverImage && !coverImage.deleted && coverImage.publisher === tokenInstance.deployer) {
             picture = new Picture(() => displayTokenDetails(tokenInstance));
             displayTokenDetails(tokenInstance);
@@ -186,10 +190,10 @@ function displayTokenDetails(tokenInstance) {
                          showFieldNameMap[field] || 
                          field.replace(/([A-Z])/g, ' $1').trim();
 
-        if (field === 'cover') {
+        if (field === 'logo') {
             // Until its Image is fetched the row waits rather than guessing.
             if (coverImage !== undefined) {
-                detailHTML += renderTokenCoverRow(fieldName.charAt(0).toUpperCase() + fieldName.slice(1),
+                detailHTML += renderLogoRow(fieldName.charAt(0).toUpperCase() + fieldName.slice(1),
                     value, coverImage, tokenInstance.deployer, picture);
             }
             return;

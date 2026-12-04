@@ -1,12 +1,17 @@
 // Import Team class
-import Team from '../entity/Team.js';
+import Team from '../entity/Team.js?v=20261204a';
 import { getSearchConfig } from './search-config.js';
+import { renderLogoRow, Picture, fetchImageRecord } from './locas.js?v=20261204a';
 
 // Get the URL head from global API
 // Use a getter function to always get the current working server URL
 const getUrlHead = () => window.API.urlHead;
 const urlTail = window.API.URL_TAIL.TEAM_BY_IDS;
 let loadingOverlay;
+// The Image a team's logo names, fetched once: undefined until then, null if none.
+let logoImage;
+// Its picture, loaded only when the Image passes the owner check (FEIP18 Logo rule 3).
+let picture;
 
 // Initialize the page
 document.addEventListener('DOMContentLoaded', async () => {
@@ -63,8 +68,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     const pageTitle = window.strings[window.currentLanguage].fieldNames.teamDetail;
     document.title = `${headerTitle} - ${pageTitle}`;
     
-    // Display team details
+    // Display team details; the logo row follows once its Image is known.
     displayTeamDetails(teamInstance);
+    if (teamInstance.logo) {
+        logoImage = await fetchImageRecord(getUrlHead(), teamInstance.logo);
+        if (logoImage && !logoImage.deleted && logoImage.publisher === teamInstance.owner) {
+            picture = new Picture(() => displayTeamDetails(teamInstance));
+            displayTeamDetails(teamInstance);
+            await picture.load(logoImage, getUrlHead());
+        } else {
+            displayTeamDetails(teamInstance);
+        }
+    }
 
     // Add language change listener
     window.addEventListener('languageChanged', (event) => {
@@ -181,6 +196,15 @@ function displayTeamDetails(teamInstance) {
         const fieldName = window.strings[currentLang]?.fieldNames?.[field] ||
                          showFieldNameMap[field] ||
                          field.replace(/([A-Z])/g, ' $1').trim();
+
+        if (field === 'logo') {
+            // Until its Image is fetched the row waits rather than guessing.
+            if (logoImage !== undefined) {
+                detailHTML += renderLogoRow(fieldName.charAt(0).toUpperCase() + fieldName.slice(1),
+                    value, logoImage, teamInstance.owner, picture, 'owner');
+            }
+            return;
+        }
 
         detailHTML += `
             <tr>

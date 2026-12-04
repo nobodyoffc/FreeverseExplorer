@@ -1,7 +1,7 @@
 // Import Sound class
 import Sound from '../entity/Sound.js?v=20261101c';
 import { getSearchConfig } from './search-config.js';
-import { renderLocasRow, renderCoverRow, Picture, fetchImageRecord } from './locas.js?v=20261105c';
+import { renderLocasRow, renderCoverRow, Picture, fetchImageRecord } from './locas.js?v=20261204a';
 
 // Get the URL head from global API
 // Use a getter function to always get the current working server URL

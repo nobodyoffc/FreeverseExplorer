@@ -76,13 +76,15 @@ export function renderCoverRow(fieldName, cover, picture) {
         `;
 }
 
-// One table row for a Token's `cover` (FEIP20): the record id of a FEIP24 Image
+// One table row for a Token's or Team's `logo` (FEIP20 / FEIP18): the record id of a FEIP24 Image
 // shown as its logo. A token can never be updated, so the logo is shown only
 // when the Image was published by the token's deployer; otherwise whoever owns
 // the Image could change another's logo, or a new token could borrow the logo
 // of an established one. `image` is the fetched Image record, or null.
 // `picture` is the Picture loading that Image.
-export function renderTokenCoverRow(fieldName, cover, image, deployer, picture) {
+// `role` names whose Image the logo must be: a token's deployer (FEIP20) or a team's
+// current owner (FEIP18); `deployer` is that FID.
+export function renderLogoRow(fieldName, cover, image, deployer, picture, role = 'deployer') {
     if (typeof cover !== 'string' || !SID_PATTERN.test(cover)) return '';
     const zh = (window.currentLanguage || 'en') === 'zh';
     let cell;
@@ -94,7 +96,9 @@ export function renderTokenCoverRow(fieldName, cover, image, deployer, picture) 
             ? (zh ? '未找到该图片' : 'no such Image')
             : image.deleted
                 ? (zh ? '图片已删除' : 'the Image is deleted')
-                : (zh ? '图片不是部署者发布的' : 'the Image was not published by the deployer');
+                : role === 'owner'
+                    ? (zh ? '图片不是当前所有者发布的' : 'the Image was not published by the current owner')
+                    : (zh ? '图片不是部署者发布的' : 'the Image was not published by the deployer');
         cell = `<span class="cover-rejected" title="${cover}">${escapeHtml(zh ? '不显示：' : 'Not shown: ')}${escapeHtml(why)}</span>`;
     }
     return `
