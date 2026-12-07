@@ -28,17 +28,18 @@ export const RELEASE_FAMILIES = [
                 platform: 'android',
                 title: 'Freer for Android',
                 repo: 'Freer',
-                version: '3.6.0',
-                tag: 'v3.6.0',
+                version: '3.6.1',
+                tag: 'v3.6.1',
                 date: '2026-12-07',
                 prerelease: false,
                 requirements: { en: 'Android 9.0 (API 28) or newer', zh: 'Android 9.0（API 28）或更高版本' },
                 notice: {
-                    en: 'From 3.2.2 to 3.5.0: installs in place, keys and data stay. From 3.1.1 or earlier: uninstall first, which erases the keys and data on the device; export your private keys, CIDs and secrets before uninstalling.',
-                    zh: '从 3.2.2 至 3.5.0 升级：直接覆盖安装，密钥和数据保留。从 3.1.1 或更早版本升级：必须先卸载，卸载会清除设备上的密钥和数据；卸载前请先导出私钥、CID 和秘密。'
+                    en: 'From 3.2.2 to 3.6.0: installs in place, keys and data stay. From 3.1.1 or earlier: uninstall first, which erases the keys and data on the device; export your private keys, CIDs and secrets before uninstalling.',
+                    zh: '从 3.2.2 至 3.6.0 升级：直接覆盖安装，密钥和数据保留。从 3.1.1 或更早版本升级：必须先卸载，卸载会清除设备上的密钥和数据；卸载前请先导出私钥、CID 和秘密。'
                 },
                 changes: {
                     en: [
+                        '3.6.1 fixes slow server requests after Freer had been in the background (your own DOCK was read up to 45 s after login; now about 1.4 s), and a Cash sync that reported a failure when nothing was new.',
                         'Import keys from another wallet\'s BIP39 mnemonic; only the ticked keys are saved, never the phrase.',
                         'Open the vault with a fingerprint or face.',
                         'One Servers page with each server\'s balance and price; every server payment is reviewed on the Send TX page.',
@@ -48,6 +49,7 @@ export const RELEASE_FAMILIES = [
                         'Fixes: BTC bech32 addresses; a room member could take over a room; Mac members\' key answers were dropped.'
                     ],
                     zh: [
+                        '3.6.1 修复：飞人在后台停留一段时间后，服务器请求很慢（登录后最长 45 秒才读到自己的 DOCK，现约 1.4 秒）；以及链上没有新数据时，现金同步误报失败。',
                         '可从其他钱包的 BIP39 助记词导入密钥；只保存勾选的密钥，从不保存助记词。',
                         '可用指纹或面容打开保险库。',
                         '统一的“服务器”页面，显示每个服务器的余额和价格；向服务器付款都要在发送交易页面确认。',
@@ -59,8 +61,8 @@ export const RELEASE_FAMILIES = [
                 },
                 signedWith: 'android',
                 assets: [
-                    { name: 'Freer-3.6.0.apk', size: 55155895, sha256: '13535c669bb4fdacc13a9b3909d3148862d1e8c149ef2d103f32c275c49f08f8' },
-                    { name: 'DIDS.sig.json', size: 538, sha256: '89b29d2e79ff9a742439df52a09de0c9f3d75320b3d00c5dd6697525d9fcf2c3',
+                    { name: 'Freer-3.6.1.apk', size: 55155895, sha256: '2c1b92749fb35710c41b2a34254aaccc6f2bf015f9cc343ed60e001486989a15' },
+                    { name: 'DIDS.sig.json', size: 538, sha256: 'f6797571a37cfb22f58891165636c95cb590a6f884483f300e280d61c321efe5',
                       label: { en: 'Signed DID list (FJYN3D7x…): paste into Freer, Tools → Verify', zh: '签名的 DID 清单（FJYN3D7x…）：粘贴到飞人“工具 → 验签”' } }
                 ]
             },
