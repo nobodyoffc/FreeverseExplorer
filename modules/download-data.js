@@ -321,8 +321,8 @@ export const RELEASE_FAMILIES = [
         id: 'freeverse',
         name: 'Freeverse',
         tagline: {
-            en: 'Server and developer tools: chain and FEIP parsers, APIP and FAPI servers and clients, the FC-SDK library, and the explorer web app.',
-            zh: '服务端与开发工具：链与 FEIP 解析器、APIP 与 FAPI 服务端和客户端、FC-SDK 库，以及浏览器网页应用。'
+            en: 'Server and developer tools: chain and FEIP parsers, APIP and FAPI servers and clients, the FC-JDK library, and the explorer web app.',
+            zh: '服务端与开发工具：链与 FEIP 解析器、APIP 与 FAPI 服务端和客户端、FC-JDK 库，以及浏览器网页应用。'
         },
         builds: [
             {
@@ -509,8 +509,8 @@ export const GUIDE = {
             title: { en: 'Build on it', zh: '开发' },
             apps: ['freeverse', 'dl-other'],
             text: {
-                en: 'FC-SDK is the Java library under all the servers. FapiClient and ApipClient call the servers from a terminal, CryptoSign manages keys, signs and encrypts on the command line, and the Protocols specify every format.',
-                zh: 'FC-SDK 是所有服务端所用的 Java 库。FapiClient 和 ApipClient 可在终端调用服务器，CryptoSign 在命令行中管理密钥、签名与加密，协议文档定义了所有数据格式。'
+                en: 'FC-JDK is the Java library under all the servers. FapiClient and ApipClient call the servers from a terminal, CryptoSign manages keys, signs and encrypts on the command line, and the Protocols specify every format.',
+                zh: 'FC-JDK 是所有服务端所用的 Java 库。FapiClient 和 ApipClient 可在终端调用服务器，CryptoSign 在命令行中管理密钥、签名与加密，协议文档定义了所有数据格式。'
             }
         }
     ],
