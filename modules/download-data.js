@@ -148,7 +148,7 @@ export const RELEASE_FAMILIES = [
                 signedWith: 'android',
                 assets: [
                     { name: 'Safe-2.6.apk', size: 49082774, sha256: '0f78395a29b7924fcdd1ed612cacfc04b513126e45193cbcc3c623e67261af3c' },
-                    { name: 'DIDS.sig.json', size: 526, sha256: '5b0891653c5a7dba9b1f032c25e060e0d11ef6af44ce0874edc46414a2d86169',
+                    { name: 'DIDS.sig.json', size: 526, sha256: 'dfcfc308d430436c7ff49296f5564de4e65fc6bb81a2df963fe596c83bfc37f9',
                       label: { en: 'Signed DID list (FJYN3D7x…): paste into Freer, Tools → Verify', zh: '签名的 DID 清单（FJYN3D7x…）：粘贴到飞人“工具 → 验签”' } }
                 ]
             },
@@ -179,7 +179,7 @@ export const RELEASE_FAMILIES = [
                 },
                 assets: [
                     { name: 'Safe-1.3.0.dmg', size: 184690267, sha256: 'bca322c00499d3f420a44443f3d9407b8c872b737d0228b4802aa6b2c8f96b8c' },
-                    { name: 'DIDS.sig.json', size: 556, sha256: 'ff85b328ec40c1901f62bb75f9da09f4573a528a292096c73aff51a8c91b0fc5',
+                    { name: 'DIDS.sig.json', size: 556, sha256: 'efa823475d12a12a536d36349450ee09d4149c6cd3d9b0babb68a7fd24fa55c2',
                       label: { en: 'Signed DID list (FJYN3D7x…): paste into Freer, Tools → Verify', zh: '签名的 DID 清单（FJYN3D7x…）：粘贴到飞人“工具 → 验签”' } }
                 ]
             }
@@ -294,7 +294,7 @@ export const RELEASE_FAMILIES = [
                 signedWith: 'android',
                 assets: [
                     { name: 'easy-qr-2.3.2.apk', size: 6064305, sha256: 'e3f58138450478972d44290965e20a092f5114057413c8b475b2c3399f3ccc8a' },
-                    { name: 'DIDS.sig.json', size: 543, sha256: '952cb20dd8c4f22a8bdd4f0b66daafb367739ed5bc55050e1302768ba651be37',
+                    { name: 'DIDS.sig.json', size: 543, sha256: 'd5c3cd2427680b87a8e2d1ab13ca8b8aa85e911bd0d615e5e5fb2960769b10df',
                       label: { en: 'Signed DID list (FJYN3D7x…): paste into Freer, Tools → Verify', zh: '签名的 DID 清单（FJYN3D7x…）：粘贴到飞人“工具 → 验签”' } }
                 ]
             },
@@ -323,7 +323,7 @@ export const RELEASE_FAMILIES = [
                 },
                 assets: [
                     { name: 'ScanQR-1.2-universal.dmg', size: 678849, sha256: '96ae8aba9cd5c8584089a2412a11dffba989aaf6122bd624426d1cfc8a2d1c45' },
-                    { name: 'DIDS.sig.json', size: 544, sha256: '9d97b0b7ddf39691e26d3151d80b9b4c7b18aad109648aaa11e5f472803895e7',
+                    { name: 'DIDS.sig.json', size: 544, sha256: '26a30e895ada7b8d044ba3543aa419dbba3c47169b9a9f581894796f0bbc8fcd',
                       label: { en: 'Signed DID list (FJYN3D7x…): paste into Freer, Tools → Verify', zh: '签名的 DID 清单（FJYN3D7x…）：粘贴到飞人“工具 → 验签”' } }
                 ]
             }
@@ -427,7 +427,7 @@ export const RELEASE_FAMILIES = [
                       label: { en: 'The explorer web app: unzip into Tomcat webapps', zh: '浏览器网页应用：解压到 Tomcat 的 webapps 目录' } },
                     { name: 'SHA256SUMS', size: 88, sha256: 'c917a18e5e89ec63196720a2f7aec3396d10ab6f99d799da42399921b3a0cd45',
                       label: { en: 'Checksums: shasum -a 256 -c SHA256SUMS', zh: '校验文件：shasum -a 256 -c SHA256SUMS' } },
-                    { name: 'DIDS.sig.json', size: 654, sha256: '8f542acf12c7eac795603f0bc2cc2855f4c303a0c2dc616cfea7a3ef2597d95b',
+                    { name: 'DIDS.sig.json', size: 654, sha256: 'aae6537f86b94ce1dce4ee41050ae01b0b1b6cca89ca48642ed319d3c43741a1',
                       label: { en: 'Signed DID list (FJYN3D7x…): paste into Freer, Tools → Verify', zh: '签名的 DID 清单（FJYN3D7x…）：粘贴到飞人“工具 → 验签”' } }
                 ]
             }
