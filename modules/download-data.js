@@ -122,9 +122,9 @@ export const RELEASE_FAMILIES = [
                 platform: 'android',
                 title: 'Safe for Android',
                 repo: 'Safe',
-                version: '2.6',
-                tag: 'v2.6',
-                date: '2026-12-07',
+                version: '2.7',
+                tag: 'v2.7',
+                date: '2026-12-14',
                 prerelease: false,
                 requirements: { en: 'Android 9 (API 28) or later', zh: 'Android 9（API 28）或更高版本' },
                 notice: {
@@ -133,22 +133,22 @@ export const RELEASE_FAMILIES = [
                 },
                 changes: {
                     en: [
-                        'Import keys from another wallet\'s BIP39 mnemonic; Safe never creates or keeps a phrase.',
-                        'QR export item by item: a lost or misordered code loses only that item; Easy, Standard and Dense densities.',
-                        'Decrypt accepts raw Bitcore ciphers; tap the camera area to scan.',
-                        'Fix: BTC bech32 (bc1q) addresses.'
+                        'Signs for MyCoins\' watch-only keys, offline: BCH, BTC (bc1q… and classic 1… coins), DOGE, ETH, USDT and USDC.',
+                        'Every payment is reviewed on a highlighted card decoded from the TX itself; foreign inputs, dust or an out-of-range fee are refused.',
+                        'A key\'s Pubkey row shows its public key as a QR code for MyCoins; a request split over several QR codes is scanned code by code.',
+                        'Contacts: FEIP12 follow and followMute. Fix: BCH/BTC fee rates are rounded, not truncated.'
                     ],
                     zh: [
-                        '可从其他钱包的 BIP39 助记词导入密钥；Safe 从不生成或保存助记词。',
-                        '二维码按条目导出：丢失或顺序错乱的码只影响该条目；可选简易、标准、密集三种密度。',
-                        '解密工具支持原始 Bitcore 密文；点击相机区域开始扫描。',
-                        '修复：BTC bech32（bc1q）地址。'
+                        '离线为 MyCoins 的观察钱包签名：BCH、BTC（bc1q… 和传统 1… 地址的币）、DOGE、ETH、USDT 和 USDC。',
+                        '每笔付款都在从交易本身解码出的高亮卡片上确认；外来输入、粉尘输出或超出范围的手续费会被拒绝。',
+                        '密钥的公钥一行可显示公钥二维码供 MyCoins 导入；分成多个二维码的请求可逐个扫描。',
+                        '联系人：FEIP12 follow 和 followMute。修复：BCH/BTC 手续费率改为四舍五入，不再截断。'
                     ]
                 },
                 signedWith: 'android',
                 assets: [
-                    { name: 'Safe-2.6.apk', size: 49082774, sha256: '0f78395a29b7924fcdd1ed612cacfc04b513126e45193cbcc3c623e67261af3c' },
-                    { name: 'DIDS.sig.json', size: 526, sha256: 'dfcfc308d430436c7ff49296f5564de4e65fc6bb81a2df963fe596c83bfc37f9',
+                    { name: 'Safe-2.7.apk', size: 49168987, sha256: 'd84e5005c7b155340ccfbd37857756c51aa4cf40eb58f56da10a5ed283ccd8b5' },
+                    { name: 'DIDS.sig.json', size: 526, sha256: 'a62f5030acf3aaf0450d4309740ec41e3c37397e21588a16872c3eb103674c97',
                       label: { en: 'Signed DID list (FJYN3D7x…): paste into Freer, Tools → Verify', zh: '签名的 DID 清单（FJYN3D7x…）：粘贴到飞人“工具 → 验签”' } }
                 ]
             },
@@ -156,9 +156,9 @@ export const RELEASE_FAMILIES = [
                 platform: 'mac',
                 title: 'Safe for macOS',
                 repo: 'SafeForMac',
-                version: '1.3.0',
-                tag: 'v1.3.0',
-                date: '2026-12-07',
+                version: '1.4.0',
+                tag: 'v1.4.0',
+                date: '2026-12-14',
                 prerelease: false,
                 requirements: { en: 'macOS 11 or later, Apple silicon (M1 or later)', zh: 'macOS 11 或更高版本，Apple 芯片（M1 及以上）' },
                 notice: {
@@ -167,19 +167,19 @@ export const RELEASE_FAMILIES = [
                 },
                 changes: {
                     en: [
-                        'Import keys from another wallet\'s BIP39 mnemonic; Safe never creates or keeps a phrase.',
-                        'QR export item by item, readable by Safe for Android and iOS; import from several image files.',
-                        'Decrypt accepts raw Bitcore ciphers.'
+                        'Signs for MyCoins\' watch-only keys, offline: BCH, BTC (bc1q… and classic 1… coins), DOGE, ETH, USDT and USDC; FCH signing unchanged.',
+                        'Sign TX reviews another chain\'s request: payments highlighted, change, data, coins spent and fee.',
+                        'A request split over several QR codes is scanned one code after another; Import TX info gets a Sign the TX button.'
                     ],
                     zh: [
-                        '可从其他钱包的 BIP39 助记词导入密钥；Safe 从不生成或保存助记词。',
-                        '二维码按条目导出，Android 和 iOS 版 Safe 均可读取；可从多个图片文件导入。',
-                        '解密支持原始 Bitcore 密文。'
+                        '离线为 MyCoins 的观察钱包签名：BCH、BTC（bc1q… 和传统 1… 地址的币）、DOGE、ETH、USDT 和 USDC；FCH 签名不变。',
+                        '签名交易页可审核其他链的请求：高亮显示付款、找零、数据、花费的币和手续费。',
+                        '分成多个二维码的请求可逐个扫描；“导入交易信息”新增“签名交易”按钮。'
                     ]
                 },
                 assets: [
-                    { name: 'Safe-1.3.0.dmg', size: 184690267, sha256: 'bca322c00499d3f420a44443f3d9407b8c872b737d0228b4802aa6b2c8f96b8c' },
-                    { name: 'DIDS.sig.json', size: 556, sha256: 'efa823475d12a12a536d36349450ee09d4149c6cd3d9b0babb68a7fd24fa55c2',
+                    { name: 'Safe-1.4.0.dmg', size: 184849163, sha256: '564b490479ebce02b5dff78560fdcc64c47d80fe7bf79576e7996de3eb775f8b' },
+                    { name: 'DIDS.sig.json', size: 556, sha256: '62a248014e60e250e09a33fcc71e0358638a6765f8cc7a6f0b951dcce7069f4f',
                       label: { en: 'Signed DID list (FJYN3D7x…): paste into Freer, Tools → Verify', zh: '签名的 DID 清单（FJYN3D7x…）：粘贴到飞人“工具 → 验签”' } }
                 ]
             }
@@ -198,28 +198,30 @@ export const RELEASE_FAMILIES = [
                 platform: 'android',
                 title: 'MyCoins for Android',
                 repo: 'MyCoins',
-                version: '0.1.6',
-                tag: 'v0.1.6',
-                date: '2026-12-12',
+                version: '0.1.7',
+                tag: 'v0.1.7',
+                date: '2026-12-14',
                 prerelease: false,
                 requirements: null,
                 notice: null,
                 changes: {
                     en: [
-                        'ETH: an Etherscan v2 settings section for your own API key; Etherscan is used when the RPC node is down.',
-                        'BCH is shown again. Pull to refresh on the coin screen; a failed history says why and can be copied.',
-                        'BlockCypher and Blockchair receive your API key on every request; large encrypted FCH replies no longer overflow the stack.'
+                        'Send with Safe from watch-only keys: FCH, BCH, BTC, DOGE, ETH, USDT and USDC. The unsigned TX goes to Safe as QR codes; the signed TX is checked before it is broadcast.',
+                        'BTC uses native SegWit (bc1q…) addresses and also watches the classic 1… address; strict address checks refuse Taproot and other coins\' addresses.',
+                        'A Max button on Send; the amount and whole address in a highlighted box; ETH broadcasts are safe to retry.',
+                        'One Import Key field for hex, WIF and key cipher. Swap shows the price impact; a drifted payout can be rejected with "Not this payout".'
                     ],
                     zh: [
-                        'ETH：新增 Etherscan v2 设置，可填写自己的 API 密钥；RPC 节点不可用时改用 Etherscan。',
-                        '重新显示 BCH。币种页面可下拉刷新；历史加载失败时显示原因，并可复制。',
-                        'BlockCypher 和 Blockchair 的每个请求都会带上你的 API 密钥；较大的 FCH 加密回复不再导致栈溢出。'
+                        '观察钱包可通过 Safe 发送：FCH、BCH、BTC、DOGE、ETH、USDT 和 USDC。未签名交易以二维码交给 Safe，签好的交易经核对后再广播。',
+                        'BTC 使用原生隔离见证（bc1q…）地址，同时观察传统 1… 地址；严格的地址检查会拒绝 Taproot 和其他币种的地址。',
+                        '发送页新增“最大”按钮；金额和完整地址显示在高亮框中；ETH 广播可安全重试。',
+                        '导入密钥合并为一个输入框，自动识别十六进制、WIF 和密钥密文。兑换显示价格影响；偏离的到账可用“不是这笔”拒绝。'
                     ]
                 },
                 signedWith: 'android',
                 assets: [
-                    { name: 'MyCoins-v0.1.6.apk', size: 93712334, sha256: '8c9a050c567c14f44f5b395a8bc42232f4e53383055da4532fe5e7fdd256adc7' },
-                    { name: 'DIDS.sig.json', size: 548, sha256: '4cf9c791a34646aa5c91039b29067c15ac2694d29cb7bdc2ef92bbfff4fb6ec6',
+                    { name: 'MyCoins-v0.1.7.apk', size: 94064646, sha256: '554aefaf446b44a4cbec8ea62ba9ea7ba27ab174ad344c52d31a50e79e03fbe5' },
+                    { name: 'DIDS.sig.json', size: 548, sha256: '5b87d996cab915d5d25619b79592604ae8fc69ad1bdf455491375443a77adb27',
                       label: { en: 'Signed DID list (FJYN3D7x…): paste into Freer, Tools → Verify', zh: '签名的 DID 清单（FJYN3D7x…）：粘贴到飞人“工具 → 验签”' } }
                 ]
             },
@@ -227,9 +229,9 @@ export const RELEASE_FAMILIES = [
                 platform: 'mac',
                 title: 'MyCoins for macOS',
                 repo: 'MycoinsForMac',
-                version: '0.1.7',
-                tag: 'v0.1.7',
-                date: '2026-12-12',
+                version: '0.1.8',
+                tag: 'v0.1.8',
+                date: '2026-12-14',
                 prerelease: false,
                 requirements: { en: 'macOS 11 Big Sur or later', zh: 'macOS 11 Big Sur 或更高版本' },
                 notice: {
@@ -238,22 +240,22 @@ export const RELEASE_FAMILIES = [
                 },
                 changes: {
                     en: [
-                        'Secret-phrase keys are derived with Argon2id by default, matching Freer and Safe; SHA256 after a confirmation.',
-                        'FCH: all cashes are fetched and the server picks inputs for the amount; history shows fee and confirmations, newest first.',
-                        'ETH: an Etherscan v2 settings section; Etherscan is used when the RPC node is down. A Refresh button; a failed history says why.'
+                        'Send with Safe from watch-only keys: BCH, BTC, DOGE, ETH, USDT and USDC, by QR codes or copied text; the signed TX is checked before it is broadcast.',
+                        'BTC SegWit (bc1q…) addresses with the classic 1… address watched; strict address checks; a Max button. One Import Key field for hex, WIF and key cipher.',
+                        'Swap shows the price impact; messages and Logout work again; a Quit item; the passphrase shows as typed.'
                     ],
                     zh: [
-                        '助记短语密钥默认用 Argon2id 派生，与飞人和 Safe 一致；SHA256 需确认后使用。',
-                        'FCH：获取全部现金，由服务器按金额选择输入；历史显示手续费和确认数，最新的在前。',
-                        'ETH：新增 Etherscan v2 设置；RPC 节点不可用时改用 Etherscan。新增刷新按钮；历史加载失败时显示原因。'
+                        '观察钱包可通过 Safe 发送：BCH、BTC、DOGE、ETH、USDT 和 USDC，用二维码或复制文本传递；签好的交易经核对后再广播。',
+                        'BTC 使用隔离见证（bc1q…）地址并观察传统 1… 地址；严格的地址检查；新增“最大”按钮。导入密钥合并为一个输入框，支持十六进制、WIF 和密钥密文。',
+                        '兑换显示价格影响；提示消息和退出登录恢复正常；新增“退出”菜单项；密语按输入显示。'
                     ]
                 },
                 assets: [
-                    { name: 'MyCoins_0.1.7_universal.dmg', size: 9772857, sha256: '9d3a94ebb1d9c4d40513e65e710039e1310250d9a01d357efbe30344bca09a59',
+                    { name: 'MyCoins_0.1.8_universal.dmg', size: 10528799, sha256: '96a2e3ab6498da85bbcedcb3bc482fc51b598752c8933f5cd169d18fa496f055',
                       label: { en: 'All Macs (Intel + Apple silicon)', zh: '所有 Mac（Intel + Apple 芯片）' } },
-                    { name: 'MyCoins_0.1.7_aarch64.dmg', size: 5027221, sha256: '3a888a02c505dd2b7cd00a127eb0012b39c38856de89d4c1454c4b98e59ad8dc',
+                    { name: 'MyCoins_0.1.8_aarch64.dmg', size: 5391839, sha256: '7acade613ca1a10f4e09a4ff9a5754eae10a4617350c566e629c89ffa448c8d7',
                       label: { en: 'Apple silicon only, smaller', zh: '仅 Apple 芯片，体积更小' } },
-                    { name: 'DIDS.sig.json', size: 671, sha256: 'c6fe07cc9e39109208a72135872f34c23988e75bf9f7e518c5606ddb4b2ffe6f',
+                    { name: 'DIDS.sig.json', size: 672, sha256: 'c9fed200a5e0271db048dab9bf070f1ed395c814657b018681a9a043f3a6f285',
                       label: { en: 'Signed DID list (FJYN3D7x…): paste into Freer, Tools → Verify', zh: '签名的 DID 清单（FJYN3D7x…）：粘贴到飞人“工具 → 验签”' } }
                 ]
             }
@@ -341,38 +343,34 @@ export const RELEASE_FAMILIES = [
                 platform: 'server',
                 title: 'Freeverse',
                 repo: 'Freeverse',
-                version: '0.4.5',
-                tag: 'v0.4.5',
-                date: '2026-12-12',
+                version: '0.4.6',
+                tag: 'v0.4.6',
+                date: '2026-12-14',
                 prerelease: true,
                 requirements: {
                     en: 'Java 17+; ApipServer.war needs Tomcat 10+ (Jakarta Servlet); parsers and servers need Elasticsearch 8.8.0+. Run jars in an interactive terminal: they read the password from the console.',
                     zh: 'Java 17+；ApipServer.war 需要 Tomcat 10+（Jakarta Servlet）；解析器和服务端需要 Elasticsearch 8.8.0+。请在交互式终端中运行 jar，程序会从控制台读取密码。'
                 },
                 notice: {
-                    en: 'After upgrading FeipParser, run a full reparse (Start New Parse from file): remarks now carry onId, rootId and depth. Redeploy ApipServer and FapiServer so they serve the new remark fields, ranged DISK downloads and the FUDP fixes. APIP entityByIds and entitySearch moved from /sn0/ to /sn1/. From v0.4.2 or older, also run Repair Freer balances once from the FchParser menu; from v0.3.1 or older, rename config/FEIP_v2.1_settings.json to FEIP_settings.json.',
-                    zh: '升级 FeipParser 后，请全量重新解析（Start New Parse from file）：评论新增 onId、rootId 和 depth 字段。请重新部署 ApipServer 和 FapiServer，以提供新的评论字段、DISK 分段下载和 FUDP 修复。APIP 的 entityByIds 和 entitySearch 从 /sn0/ 移到 /sn1/。从 v0.4.2 或更早版本升级时，还需在 FchParser 菜单中运行一次“Repair Freer balances”；从 v0.3.1 或更早版本升级时，需将 config/FEIP_v2.1_settings.json 改名为 FEIP_settings.json。'
+                    en: 'From v0.4.5: replace FeipParser.jar only; if you ever ran Start New Parse from file with v0.4.5 or older, run it again. From v0.4.4 or older: after upgrading FeipParser, run a full reparse (remarks now carry onId, rootId and depth), and redeploy ApipServer and FapiServer; APIP entityByIds and entitySearch moved from /sn0/ to /sn1/. From v0.4.2 or older, also run Repair Freer balances once from the FchParser menu; from v0.3.1 or older, rename config/FEIP_v2.1_settings.json to FEIP_settings.json.',
+                    zh: '从 v0.4.5 升级：只需替换 FeipParser.jar；如曾用 v0.4.5 或更早版本运行过“Start New Parse from file”，请用新版本再运行一次。从 v0.4.4 或更早版本升级：升级 FeipParser 后请全量重新解析（评论新增 onId、rootId 和 depth 字段），并重新部署 ApipServer 和 FapiServer；APIP 的 entityByIds 和 entitySearch 从 /sn0/ 移到 /sn1/。从 v0.4.2 或更早版本升级时，还需在 FchParser 菜单中运行一次“Repair Freer balances”；从 v0.3.1 或更早版本升级时，需将 config/FEIP_v2.1_settings.json 改名为 FEIP_settings.json。'
                 },
                 changes: {
                     en: [
-                        'FUDP on bad networks: stalled or oversized response streams are dropped instead of running the receiver out of memory; the new STOP_SENDING frame stops the sender; given-up requests stop; congestion control tolerates random loss.',
-                        'DISK: ranged disk.get, so downloads go in pieces sized to the link and resume after a break; files put by hand at their DID path are recorded.',
-                        'FEIP22 Remark: onId fixed at publish, with indexed thread rootId and depth. FEIP12 Contact: follow + followMute.',
-                        'CALL meetings: the host can allow a removed member back. APIP Mycoins history for ETH, USDT and USDC via Etherscan.',
-                        'The FC-JDK library jar is now FC-JDK-all.jar (was FC-SDK.jar). Without a console the apps read the password from standard input and quit when it ends.'
+                        'FeipParser, Start New Parse from file: it kept the FEIP fields on the freer index, so each FEIP6 Master op found its master "already set" and left no freer_history record. A new parse now clears those fields first.',
+                        'Protocols: the PIDs of FAPI12 DISK, FAPI16 CALL and FIMP5 Call are filled in.',
+                        'Only FeipParser changed: every other file is the v0.4.5 file, byte for byte, and those jars print v0.4.5 at startup.'
                     ],
                     zh: [
-                        'FUDP 适应差网络：停滞或过大的响应流会被丢弃，接收方不再内存耗尽；新的 STOP_SENDING 帧让发送方停止发送；放弃的请求随即停止；拥塞控制可容忍随机丢包。',
-                        'DISK：disk.get 支持按字节范围读取，下载按链路速度分段并可断点续传；手工放在 DID 路径下的文件会被登记。',
-                        'FEIP22 评论：onId 在发布时确定，并索引所在评论串的 rootId 和 depth。FEIP12 联系人：follow + followMute。',
-                        'CALL 会议：主持人可允许被移出的成员重新加入。APIP Mycoins 通过 Etherscan 提供 ETH、USDT、USDC 历史。',
-                        'FC-JDK 库的 jar 改名为 FC-JDK-all.jar（原 FC-SDK.jar）。没有控制台时，程序从标准输入读取密码，输入结束即退出。'
+                        'FeipParser 的“Start New Parse from file”：此前保留了 freer 索引上的 FEIP 字段，导致每个 FEIP6 Master 操作都发现主人“已设置”，不留下 freer_history 记录。现在新的解析会先清除这些字段。',
+                        '协议：补填了 FAPI12 DISK、FAPI16 CALL 和 FIMP5 Call 的 PID。',
+                        '只有 FeipParser 有变化：其余文件与 v0.4.5 完全相同（逐字节），这些 jar 启动时显示 v0.4.5。'
                     ]
                 },
                 assets: [
                     { name: 'FchParser.jar', size: 56902098, sha256: 'cceeb1ca2867a5915dabe4df3a5c6c3470a9e1e9e547e4c72909c44114e782ea',
                       label: { en: 'Freecash chain parser: blocks, transactions, cash and inscriptions', zh: 'Freecash 链解析器：区块、交易、现金与刻字' } },
-                    { name: 'FeipParser.jar', size: 56980622, sha256: 'ae02e7e15c1a864c5a067e0f35c60a93e5b3669c1e20f422515ba70ec918d83b',
+                    { name: 'FeipParser.jar', size: 57670381, sha256: 'c76dc4c247648b0fa0b2a0284190b106fb70214fa8c8eb0e3e1505cbe7a27d4c',
                       label: { en: 'FEIP parser: identity, organization and social data', zh: 'FEIP 解析器：身份、组织与社交数据' } },
                     { name: 'FapiServer.jar', size: 56772097, sha256: '0da6e1b8e387293a73e7aa374fa7f90772091ff7d01ac85f5a78c09a4672f0bf',
                       label: { en: 'FAPI server: API provider for Freer over FUDP', zh: 'FAPI 服务端：基于 FUDP 为 Freer 提供 API' } },
@@ -388,9 +386,9 @@ export const RELEASE_FAMILIES = [
                       label: { en: 'CryptoSign tool', zh: 'CryptoSign 工具' } },
                     { name: 'FC-JDK-all.jar', size: 56772074, sha256: 'b56e543355b9f37b2cb9344c7e7bcf6a042c13a3686418dea14502e74a70673a',
                       label: { en: 'FC-JDK library with all dependencies', zh: '含全部依赖的 FC-JDK 库' } },
-                    { name: 'SHA256SUMS', size: 729, sha256: 'e2622ec228a6c0daadb195779868840cce0b292d78cbc5c549a5e429b1c91346',
+                    { name: 'SHA256SUMS', size: 729, sha256: 'd6b3db73db45b6adb1914076c4f0738fcd50b576e8a1011dd403651393aecf23',
                       label: { en: 'Checksums: shasum -a 256 -c SHA256SUMS', zh: '校验文件：shasum -a 256 -c SHA256SUMS' } },
-                    { name: 'DIDS.sig.json', size: 1900, sha256: '9e5856469430e4c79b2e0be936c51996ba9f55ae61f38f42626c416bdd5752d3',
+                    { name: 'DIDS.sig.json', size: 1900, sha256: '81a2cb0852bea6da7f4a2a2bfc86e47c15de2626d9ae68e6ac94fa29299c5fa7',
                       label: { en: 'Signed DID list (FJYN3D7x…): paste into Freer, Tools → Verify', zh: '签名的 DID 清单（FJYN3D7x…）：粘贴到飞人“工具 → 验签”' } }
                 ]
             },
