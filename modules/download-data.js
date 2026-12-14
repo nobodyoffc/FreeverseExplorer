@@ -28,9 +28,9 @@ export const RELEASE_FAMILIES = [
                 platform: 'android',
                 title: 'Freer for Android',
                 repo: 'Freer',
-                version: '3.7.0',
-                tag: 'v3.7.0',
-                date: '2026-12-12',
+                version: '3.7.1',
+                tag: 'v3.7.1',
+                date: '2026-12-14',
                 prerelease: false,
                 requirements: { en: 'Android 9.0 (API 28) or newer', zh: 'Android 9.0（API 28）或更高版本' },
                 notice: {
@@ -39,30 +39,20 @@ export const RELEASE_FAMILIES = [
                 },
                 changes: {
                     en: [
-                        'Check for updates in Settings: the new APK is fetched by the DID in Freer\'s App record on chain, and its package, version and signer are checked before installing.',
-                        'Remarks with threads of replies on their own page; Rate and Remarks on every work card; apps, services, protocols and code can be remarked on.',
-                        'Follow a contact per kind (follow + muted kinds), and a Statements page for the contacts you follow.',
-                        'Sound works beside Text, Image and Video; a full-screen works viewer with pinch zoom; a detail page downloads nothing until asked.',
-                        'Broken-off DISK downloads resume where they stopped; one download per file; progress bars on the Downloads page.',
-                        'Top up in the app when a server refuses for want of balance, and when a call relay runs out mid-call.',
-                        'Meetings: minimize chip, host Everyone menu, a menu on each person, Allow back for a removed member.',
-                        'Fixes: a meeting speaker paused for good by a frame arriving after its attestation; large downloads over lossy networks ran the phone out of memory.'
+                        'A servant\'s prikey from the chain: tap the no-prikey icon on its home page; the prikey in its master declaration is decrypted with the master\'s key, checked, saved, and the servant joins this vault\'s main FIDs.',
+                        'Tap a failed message\'s red mark to Resend, Edit or Delete it.',
+                        'Fixes: Delete for me lasts after reopening the chat; the FID name on the home card no longer flips between cut and whole; Back and the All box on the Add servant and Add multisig pages.'
                     ],
                     zh: [
-                        '设置中可检查更新：按链上飞人应用记录中的 DID 下载新 APK，安装前检查包名、版本和签名者。',
-                        '评论有独立页面，可回复成串；每张作品卡片都可评分和评论；应用、服务、协议和代码也可评论。',
-                        '可按类别关注联系人（follow + 屏蔽类别），并新增“声明”页面显示所关注联系人的声明。',
-                        '新增声音作品，与文字、图片、视频并列；作品全屏查看并可双指缩放；详情页未经要求不下载任何内容。',
-                        '中断的 DISK 下载可从断点续传；同一文件同时只下载一次；下载页显示进度条。',
-                        '服务器因余额不足拒绝服务时、以及通话中中继余额耗尽时，可在应用内直接充值。',
-                        '会议：最小化标签、主持人“全体”菜单、每个人的菜单，可允许被移出的成员重新加入。',
-                        '修复：帧晚于其证明到达时发言者被永久暂停；在丢包严重的网络上下载大文件导致手机内存耗尽。'
+                        '从链上取回仆人私钥：在仆人主页点击“无私钥”图标，用主人的私钥解密其主人声明中的私钥，校验后保存，并把该仆人加入此保险库的主 FID 列表。',
+                        '点击发送失败消息的红色标记，可重发、编辑或删除。',
+                        '修复：“仅为我删除”在重新打开聊天后依然有效；主页卡片上的 FID 名称不再在截断和完整之间来回跳动；“添加仆人”和“添加多签”页面的返回按钮及“全部”勾选框。'
                     ]
                 },
                 signedWith: 'android',
                 assets: [
-                    { name: 'Freer-3.7.0.apk', size: 55390154, sha256: '9b6ef6efe818d501caa9674645c3d77c9e8724084188757eab0cde9bc12b92e6' },
-                    { name: 'DIDS.sig.json', size: 538, sha256: '267c0d31c284460624a5f59980ea05b693dbcfea13957df737071cff5c452cc9',
+                    { name: 'Freer-3.7.1.apk', size: 55390154, sha256: 'b9bfa90649b0b1cbcd983cb64176a53d8b249d1152277e9c81fbcbc1a0a50270' },
+                    { name: 'DIDS.sig.json', size: 538, sha256: 'f217f768c3177eb43da8c546dc1b55a47ace8ce37bbdbea81758334b817f12b8',
                       label: { en: 'Signed DID list (FJYN3D7x…): paste into Freer, Tools → Verify', zh: '签名的 DID 清单（FJYN3D7x…）：粘贴到飞人“工具 → 验签”' } }
                 ]
             },
@@ -70,9 +60,9 @@ export const RELEASE_FAMILIES = [
                 platform: 'mac',
                 title: 'Freer for macOS',
                 repo: 'freer-mac',
-                version: '0.10',
-                tag: 'v0.10',
-                date: '2026-12-12',
+                version: '0.11',
+                tag: 'v0.11',
+                date: '2026-12-14',
                 prerelease: true,
                 requirements: { en: 'macOS 14.0 or later, Apple silicon only', zh: 'macOS 14.0 或更高版本，仅支持 Apple 芯片' },
                 notice: {
@@ -81,29 +71,21 @@ export const RELEASE_FAMILIES = [
                 },
                 changes: {
                     en: [
-                        'Check for updates in Settings, from Freer for Mac\'s App record on chain (hash-checked DMG).',
-                        'Remarks with threads of replies; Rate and Remarks on every work card; apps, services, protocols and code can be remarked on.',
-                        'Follow a contact per kind; Statements get a read badge.',
-                        'A viewer window for works with zoom and full screen; drop a file onto Publish to fill its DID.',
-                        'Broken-off DISK downloads resume where they stopped; one download per file.',
-                        'Top-up asks for BASE, DOCK and DISK, and for a call relay that runs out.',
-                        'Meetings: minimize chip, host Everyone menu, a menu on each person, Allow back; drop files onto a chat to share them.',
-                        'Fixes: a meeting speaker paused for good by a frame arriving after its attestation; FUDP stalls on lossy networks.'
+                        'A servant\'s prikey from the chain: in the person menu, a servant without a prikey has a key-slash button; its prikey is decrypted from its master declaration with the master\'s key, checked, saved, and the servant joins this vault\'s main FIDs.',
+                        'Click a failed message\'s mark to Resend, Edit or Delete it; Delete for Me on every message.',
+                        'Uploads and downloads keep running when you leave their pane, with speed and time left; a result that finishes later shows at the bottom of the window.',
+                        'Release Sync: Carve only, upload progress, private repositories kept off DISK, a code zip already on a release is never replaced.'
                     ],
                     zh: [
-                        '设置中可检查更新：按链上 Freer for Mac 应用记录下载 DMG 并校验哈希。',
-                        '评论可回复成串；每张作品卡片都可评分和评论；应用、服务、协议和代码也可评论。',
-                        '可按类别关注联系人；声明显示已读标记。',
-                        '作品在独立窗口中查看，可缩放和全屏；把文件拖到发布页即可填入其 DID。',
-                        '中断的 DISK 下载可从断点续传；同一文件同时只下载一次。',
-                        'BASE、DOCK、DISK 余额不足或通话中继余额耗尽时提示充值。',
-                        '会议：最小化标签、主持人“全体”菜单、每个人的菜单、允许重新加入；把文件拖到聊天中即可分享。',
-                        '修复：帧晚于其证明到达时发言者被永久暂停；在丢包网络上 FUDP 停滞。'
+                        '从链上取回仆人私钥：在身份菜单中，没有私钥的仆人旁有“钥匙斜线”按钮；用主人的私钥解密其主人声明中的私钥，校验后保存，并把该仆人加入此保险库的主 FID 列表。',
+                        '点击发送失败消息的标记，可重发、编辑或删除；每条消息都可“仅为我删除”。',
+                        '离开页面后上传和下载继续进行，并显示速度和剩余时间；稍后完成的结果显示在窗口底部。',
+                        '发布同步：“仅上链”开关、上传进度、私有仓库不上 DISK、发布中已有的代码压缩包不会被替换。'
                     ]
                 },
                 assets: [
-                    { name: 'Freer-0.10.dmg', size: 22054561, sha256: 'e63dd6e73bb8d7e025b2fa5dbc2710b08348bc4a4d5adf255aff78f94fa03116' },
-                    { name: 'DIDS.sig.json', size: 554, sha256: '0f99bab76e78ac3234c839a5b2b3f30b1eeb1091952e3f0cb0b676500f8df89d',
+                    { name: 'Freer-0.11.dmg', size: 22275378, sha256: '1c7ee612ed797dacc6a6080cd32424b8f0b4b990cd771ca4b913aa4b3cf40e4e' },
+                    { name: 'DIDS.sig.json', size: 554, sha256: 'c028b0d50bfe1f6d315e58feb40cc3cc4522a2eff83dd5d565bf246ced6b9ea0',
                       label: { en: 'Signed DID list (FJYN3D7x…): paste into Freer, Tools → Verify', zh: '签名的 DID 清单（FJYN3D7x…）：粘贴到飞人“工具 → 验签”' } }
                 ]
             }
