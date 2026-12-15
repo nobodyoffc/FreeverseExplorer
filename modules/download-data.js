@@ -180,30 +180,28 @@ export const RELEASE_FAMILIES = [
                 platform: 'android',
                 title: 'MyCoins for Android',
                 repo: 'MyCoins',
-                version: '0.1.7',
-                tag: 'v0.1.7',
-                date: '2026-12-14',
+                version: '0.1.8',
+                tag: 'v0.1.8',
+                date: '2026-12-15',
                 prerelease: false,
                 requirements: null,
                 notice: null,
                 changes: {
                     en: [
-                        'Send with Safe from watch-only keys: FCH, BCH, BTC, DOGE, ETH, USDT and USDC. The unsigned TX goes to Safe as QR codes; the signed TX is checked before it is broadcast.',
-                        'BTC uses native SegWit (bc1q…) addresses and also watches the classic 1… address; strict address checks refuse Taproot and other coins\' addresses.',
-                        'A Max button on Send; the amount and whole address in a highlighted box; ETH broadcasts are safe to retry.',
-                        'One Import Key field for hex, WIF and key cipher. Swap shows the price impact; a drifted payout can be rejected with "Not this payout".'
+                        'BCH works again: the free Blockbook server at bchblockexplorer.com replaces Trezor\'s, which stopped serving its API. No API key needed; a saved Trezor server is switched over on its own.',
+                        'ETH, USDT and USDC history without an API key: pick Routescan (default, free) or Etherscan (your key) as the history provider.',
+                        'A second free node: pick PublicNode (default), dRPC or a custom URL; PublicNode and dRPC stand in for each other when one can\'t be reached.'
                     ],
                     zh: [
-                        '观察钱包可通过 Safe 发送：FCH、BCH、BTC、DOGE、ETH、USDT 和 USDC。未签名交易以二维码交给 Safe，签好的交易经核对后再广播。',
-                        'BTC 使用原生隔离见证（bc1q…）地址，同时观察传统 1… 地址；严格的地址检查会拒绝 Taproot 和其他币种的地址。',
-                        '发送页新增“最大”按钮；金额和完整地址显示在高亮框中；ETH 广播可安全重试。',
-                        '导入密钥合并为一个输入框，自动识别十六进制、WIF 和密钥密文。兑换显示价格影响；偏离的到账可用“不是这笔”拒绝。'
+                        'BCH 恢复正常：改用 bchblockexplorer.com 的免费 Blockbook 服务器，替代已停止提供 API 的 Trezor 服务器。无需 API 密钥；已保存的 Trezor 服务器会自动切换。',
+                        'ETH、USDT 和 USDC 的交易历史无需 API 密钥：历史记录服务商可选 Routescan（默认，免费）或 Etherscan（需自己的密钥）。',
+                        '新增免费备用节点：可选 PublicNode（默认）、dRPC 或自定义地址；一个节点无法连接时，PublicNode 和 dRPC 互为备用。'
                     ]
                 },
                 signedWith: 'android',
                 assets: [
-                    { name: 'MyCoins-v0.1.7.apk', size: 94064646, sha256: '554aefaf446b44a4cbec8ea62ba9ea7ba27ab174ad344c52d31a50e79e03fbe5' },
-                    { name: 'DIDS.sig.json', size: 548, sha256: '5b87d996cab915d5d25619b79592604ae8fc69ad1bdf455491375443a77adb27',
+                    { name: 'MyCoins-v0.1.8.apk', size: 94200006, sha256: '078eab88ec0def056459fb3e0a45d308984c24716cc8bf8225a643cb2f647b16' },
+                    { name: 'DIDS.sig.json', size: 548, sha256: '5df243eb80b95238b44192d7bf7e6b515d954d2ecf5394c27bf6706bca6dc758',
                       label: { en: 'Signed DID list (FJYN3D7x…): paste into Freer, Tools → Verify', zh: '签名的 DID 清单（FJYN3D7x…）：粘贴到飞人“工具 → 验签”' } }
                 ]
             },
@@ -211,9 +209,9 @@ export const RELEASE_FAMILIES = [
                 platform: 'mac',
                 title: 'MyCoins for macOS',
                 repo: 'MycoinsForMac',
-                version: '0.1.8',
-                tag: 'v0.1.8',
-                date: '2026-12-14',
+                version: '0.1.9',
+                tag: 'v0.1.9',
+                date: '2026-12-15',
                 prerelease: false,
                 requirements: { en: 'macOS 11 Big Sur or later', zh: 'macOS 11 Big Sur 或更高版本' },
                 notice: {
@@ -222,22 +220,22 @@ export const RELEASE_FAMILIES = [
                 },
                 changes: {
                     en: [
-                        'Send with Safe from watch-only keys: BCH, BTC, DOGE, ETH, USDT and USDC, by QR codes or copied text; the signed TX is checked before it is broadcast.',
-                        'BTC SegWit (bc1q…) addresses with the classic 1… address watched; strict address checks; a Max button. One Import Key field for hex, WIF and key cipher.',
-                        'Swap shows the price impact; messages and Logout work again; a Quit item; the passphrase shows as typed.'
+                        'BCH without a paid key: the free Blockbook server at bchblockexplorer.com is the default; Blockchair and Custom URL remain.',
+                        'ETH, USDT and USDC history without an API key: pick Routescan (default, free) or Etherscan (your key) as the history provider.',
+                        'A second free node: pick PublicNode (default), dRPC or a custom URL; PublicNode and dRPC stand in for each other when one can\'t be reached.'
                     ],
                     zh: [
-                        '观察钱包可通过 Safe 发送：BCH、BTC、DOGE、ETH、USDT 和 USDC，用二维码或复制文本传递；签好的交易经核对后再广播。',
-                        'BTC 使用隔离见证（bc1q…）地址并观察传统 1… 地址；严格的地址检查；新增“最大”按钮。导入密钥合并为一个输入框，支持十六进制、WIF 和密钥密文。',
-                        '兑换显示价格影响；提示消息和退出登录恢复正常；新增“退出”菜单项；密语按输入显示。'
+                        'BCH 无需付费密钥：默认使用 bchblockexplorer.com 的免费 Blockbook 服务器；仍可选 Blockchair 和自定义地址。',
+                        'ETH、USDT 和 USDC 的交易历史无需 API 密钥：历史记录服务商可选 Routescan（默认，免费）或 Etherscan（需自己的密钥）。',
+                        '新增免费备用节点：可选 PublicNode（默认）、dRPC 或自定义地址；一个节点无法连接时，PublicNode 和 dRPC 互为备用。'
                     ]
                 },
                 assets: [
-                    { name: 'MyCoins_0.1.8_universal.dmg', size: 10528799, sha256: '96a2e3ab6498da85bbcedcb3bc482fc51b598752c8933f5cd169d18fa496f055',
+                    { name: 'MyCoins_0.1.9_universal.dmg', size: 10538414, sha256: '980c49acdda4cbb992f5768765f8150952b21c4081c7037580f7679ef49cd7da',
                       label: { en: 'All Macs (Intel + Apple silicon)', zh: '所有 Mac（Intel + Apple 芯片）' } },
-                    { name: 'MyCoins_0.1.8_aarch64.dmg', size: 5391839, sha256: '7acade613ca1a10f4e09a4ff9a5754eae10a4617350c566e629c89ffa448c8d7',
+                    { name: 'MyCoins_0.1.9_aarch64.dmg', size: 5394143, sha256: 'f635f5197075b69e75c05f543c05b4ccfba601d878fc306dcdfe1c45e976e2af',
                       label: { en: 'Apple silicon only, smaller', zh: '仅 Apple 芯片，体积更小' } },
-                    { name: 'DIDS.sig.json', size: 672, sha256: 'c9fed200a5e0271db048dab9bf070f1ed395c814657b018681a9a043f3a6f285',
+                    { name: 'DIDS.sig.json', size: 672, sha256: 'e48d89e8a2cf3ccc89785a4aaea130009c07168505e91e4df1db1229496798f5',
                       label: { en: 'Signed DID list (FJYN3D7x…): paste into Freer, Tools → Verify', zh: '签名的 DID 清单（FJYN3D7x…）：粘贴到飞人“工具 → 验签”' } }
                 ]
             }
