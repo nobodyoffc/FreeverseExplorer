@@ -31,6 +31,12 @@ const DOCS = [
         group: 'reference',
         title: { en: 'FAPI APIs', zh: 'FAPI API' },
         summary: { en: 'Every API of FapiServer, by component', zh: 'FapiServer 的全部 API，按组件' }
+    },
+    {
+        id: 'requests',
+        group: 'reference',
+        title: { en: 'Encrypted requests and payment', zh: '加密请求与付费' },
+        summary: { en: 'How clients prove who they are, encrypt and pay', zh: '客户端如何证明身份、加密和付费' }
     }
 ];
 
@@ -42,7 +48,7 @@ const TEXT = {
     failed: { en: 'Failed to load this document.', zh: '文档加载失败。' }
 };
 
-const DOC_VERSION = '20261216g';
+const DOC_VERSION = '20261216h';
 const cache = new Map();
 let renderSeq = 0;
 

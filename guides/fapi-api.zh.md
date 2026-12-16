@@ -2,7 +2,7 @@
 
 [FapiServer](#fapiserver) 的 API，按组件列出。此列表取自当前版本的代码。
 
-FAPI 不是 HTTP。请求通过 FUDP（加密的 UDP 传输，必要时改用 TCP）在两个 FID 之间传送。服务器从 FUDP 会话得知调用者身份，因此请求不需要签名。请使用以下客户端之一：
+FAPI 不是 HTTP。请求通过 FUDP（加密的 UDP 传输，必要时改用 TCP）在两个 FID 之间传送。服务器从 FUDP 会话得知调用者身份，因此请求不需要签名。身份和付费的原理见 [加密请求与付费](#requests)。请使用以下客户端之一：
 
 - **FC-JDK**：`FapiClient` 类（Java）。
 - **FapiClient**：发布包中的控制台应用，常用 API 都有菜单。

@@ -8,8 +8,8 @@ Every API has a GET form and a POST form.
 
 - **GET with URL parameters.** Easy to use from a browser, `curl` or a web page.
   - *open*: always answers without a signature.
-  - *open\**: answers without a signature unless the server sets `forbidFreeApi` to `true`. Then it needs a signed request, made by ApipClient.
-- **POST with an encrypted body.** The request is encrypted to the service. Use FC-JDK's `ApipClient` (or the ApipClient app), which signs, encrypts, pays and keeps a session for you.
+  - *open\**: answers without a signature unless the server sets `forbidFreeApi` to `true`. Then use the encrypted POST.
+- **POST with an encrypted body.** The request is encrypted to the service with your key, which tells the server who you are, and is charged to your balance. FC-JDK's `ApipClient` (or the ApipClient app) does this for you; to write your own, see [Encrypted requests and payment](#requests).
 
 ```
 curl 'https://cid.cash/APIP/sn2/bestBlock/v1'

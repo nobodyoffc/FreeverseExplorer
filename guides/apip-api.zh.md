@@ -8,8 +8,8 @@
 
 - **GET，参数放在 URL 中。** 便于在浏览器、`curl` 或网页中使用。
   - *开放*：始终无需签名即可应答。
-  - *开放\**：无需签名即可应答，除非服务器把 `forbidFreeApi` 设为 `true`；那时需要由 ApipClient 发出的签名请求。
-- **POST，请求体加密。** 请求被加密给服务。请使用 FC-JDK 的 `ApipClient`（或 ApipClient 应用），它会替你签名、加密、付费并维持会话。
+  - *开放\**：无需签名即可应答，除非服务器把 `forbidFreeApi` 设为 `true`；那时请改用加密 POST。
+- **POST，请求体加密。** 请求用你的密钥加密给服务，服务器由此知道你是谁，并从你的余额计费。FC-JDK 的 `ApipClient`（或 ApipClient 应用）会替你完成；要自己实现，见 [加密请求与付费](#requests)。
 
 ```
 curl 'https://cid.cash/APIP/sn2/bestBlock/v1'

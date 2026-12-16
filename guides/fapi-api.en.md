@@ -2,7 +2,7 @@
 
 The APIs of [FapiServer](#fapiserver), by component. This list is taken from the code of the current release.
 
-FAPI is not HTTP. Requests travel over FUDP, an encrypted UDP transport (with TCP as a fallback), between two FIDs. The server knows who is calling from the FUDP session, so requests carry no signature. Use one of these clients:
+FAPI is not HTTP. Requests travel over FUDP, an encrypted UDP transport (with TCP as a fallback), between two FIDs. The server knows who is calling from the FUDP session, so requests carry no signature. How identity and payment work is explained in [Encrypted requests and payment](#requests). Use one of these clients:
 
 - **FC-JDK**: the `FapiClient` class (Java).
 - **FapiClient**: a console app from the release, with menus for the common APIs.
