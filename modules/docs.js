@@ -1,4 +1,4 @@
-// Docs page - shows the guides in ../docs/<id>.<lang>.md, picked by the URL hash
+// Docs page - shows the guides in ../guides/<id>.<lang>.md, picked by the URL hash
 const DOCS = [
     {
         id: 'fchparser',
@@ -24,7 +24,7 @@ const TEXT = {
     failed: { en: 'Failed to load this document.', zh: '文档加载失败。' }
 };
 
-const DOC_VERSION = '20261216a';
+const DOC_VERSION = '20261216b';
 const cache = new Map();
 let renderSeq = 0;
 
@@ -84,7 +84,7 @@ function renderNav(doc) {
 
 async function load(key) {
     if (cache.has(key)) return cache.get(key);
-    const res = await fetch(`../docs/${key}.md?v=${DOC_VERSION}`);
+    const res = await fetch(`../guides/${key}.md?v=${DOC_VERSION}`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const text = await res.text();
     cache.set(key, text);
