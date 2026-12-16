@@ -19,17 +19,24 @@ const DOCS = [
         id: 'apipserver',
         title: { en: 'ApipServer & ApipManager', zh: 'ApipServer 与 ApipManager' },
         summary: { en: 'Serve chain data over HTTP(S)', zh: '通过 HTTP(S) 提供链上数据' }
+    },
+    {
+        id: 'apip-api',
+        group: 'reference',
+        title: { en: 'APIP APIs', zh: 'APIP API' },
+        summary: { en: 'Every HTTP API of ApipServer', zh: 'ApipServer 的全部 HTTP API' }
     }
 ];
 
 const TEXT = {
     description: { en: 'Install and run Freeverse servers', zh: '安装与运行 Freeverse 服务器' },
-    group: { en: 'Servers', zh: '服务器' },
+    servers: { en: 'Servers', zh: '服务器' },
+    reference: { en: 'Reference', zh: '参考' },
     loading: { en: 'Loading...', zh: '加载中...' },
     failed: { en: 'Failed to load this document.', zh: '文档加载失败。' }
 };
 
-const DOC_VERSION = '20261216d';
+const DOC_VERSION = '20261216f';
 const cache = new Map();
 let renderSeq = 0;
 
@@ -78,13 +85,15 @@ async function render() {
 }
 
 function renderNav(doc) {
-    const items = DOCS.map(d => `
+    const item = d => `
         <a class="dc-item${d === doc ? ' current' : ''}" href="#${d.id}">
             <span class="dc-item-title">${escapeHtml(t(d.title))}</span>
             <span class="dc-item-summary">${escapeHtml(t(d.summary))}</span>
-        </a>`).join('');
-    document.getElementById('dc-nav').innerHTML =
-        `<div class="dc-group">${escapeHtml(t(TEXT.group))}</div>${items}`;
+        </a>`;
+    document.getElementById('dc-nav').innerHTML = ['servers', 'reference'].map(g => {
+        const docs = DOCS.filter(d => (d.group || 'servers') === g);
+        return docs.length ? `<div class="dc-group">${escapeHtml(t(TEXT[g]))}</div>${docs.map(item).join('')}` : '';
+    }).join('');
 }
 
 async function load(key) {
@@ -179,9 +188,12 @@ function renderBlocks(lines) {
             i += 2;
             const rows = [];
             while (i < lines.length && lines[i].trim().startsWith('|')) rows.push(splitRow(lines[i++]));
+            // columns whose cells are all short stay narrow, leaving the room to the long ones
+            const narrow = head.map((_, c) => rows.length > 0 && rows.every(r => (r[c] || '').length <= 12));
+            const cls = c => narrow[c] ? ' class="dc-narrow"' : '';
             out.push('<div class="dc-table"><table><thead><tr>' +
-                head.map(c => `<th>${inline(c)}</th>`).join('') + '</tr></thead><tbody>' +
-                rows.map(r => '<tr>' + r.map(c => `<td>${inline(c)}</td>`).join('') + '</tr>').join('') +
+                head.map((c, k) => `<th${cls(k)}>${inline(c)}</th>`).join('') + '</tr></thead><tbody>' +
+                rows.map(r => '<tr>' + r.map((c, k) => `<td${cls(k)}>${inline(c)}</td>`).join('') + '</tr>').join('') +
                 '</tbody></table></div>');
             continue;
         }

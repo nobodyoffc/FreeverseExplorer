@@ -121,7 +121,7 @@ curl http://127.0.0.1:8080/APIP/sn2/chainInfo/v1
 
 Each returns JSON with `"code":0` and the current `bestHeight`. Then open the public URL through your proxy, for example `https://apip.example.com/APIP/ping/v1`.
 
-Most other APIs take a signed or encrypted request body. Use ApipClient, FC-JDK's `ApipClient` class, or the request examples on this site's [API page](./api.html).
+Every API also answers GET queries in the URL unless you set `forbidFreeApi` to `true`; POST requests carry an encrypted body made by FC-JDK's `ApipClient`. See [APIP APIs](#apip-api) for the full list and the query parameters.
 
 ## 5. Daily operation
 

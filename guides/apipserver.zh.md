@@ -121,7 +121,7 @@ curl http://127.0.0.1:8080/APIP/sn2/chainInfo/v1
 
 每个都返回带 `"code":0` 和当前 `bestHeight` 的 JSON。然后通过代理访问公开地址，例如 `https://apip.example.com/APIP/ping/v1`。
 
-其他大多数 API 需要签名或加密的请求体。请使用 ApipClient、FC-JDK 的 `ApipClient` 类，或本站 [API 页面](./api.html) 上的请求示例。
+除非把 `forbidFreeApi` 设为 `true`，每个 API 也接受参数放在 URL 中的 GET 查询；POST 请求则携带由 FC-JDK 的 `ApipClient` 生成的加密请求体。完整列表和查询参数见 [APIP API](#apip-api)。
 
 ## 5. 日常运维
 

@@ -173,6 +173,8 @@
 .dc-body table {
     border-collapse: collapse;
     width: 100%;
+    min-width: 0;
+    table-layout: auto;
     font-size: 0.92rem;
 }
 
@@ -198,4 +200,14 @@
     .dc-body {
         padding: 1rem;
     }
+}
+
+.dc-group + .dc-item ~ .dc-group,
+.dc-item + .dc-group {
+    margin-top: 8px;
+}
+
+.dc-body .dc-narrow {
+    width: 1%;
+    white-space: nowrap;
 }
