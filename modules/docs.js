@@ -14,6 +14,11 @@ const DOCS = [
         id: 'fapiserver',
         title: { en: 'FapiServer', zh: 'FapiServer' },
         summary: { en: 'Run a full or light FAPI service', zh: '运行完整或轻量 FAPI 服务' }
+    },
+    {
+        id: 'apipserver',
+        title: { en: 'ApipServer & ApipManager', zh: 'ApipServer 与 ApipManager' },
+        summary: { en: 'Serve chain data over HTTP(S)', zh: '通过 HTTP(S) 提供链上数据' }
     }
 ];
 
@@ -24,7 +29,7 @@ const TEXT = {
     failed: { en: 'Failed to load this document.', zh: '文档加载失败。' }
 };
 
-const DOC_VERSION = '20261216b';
+const DOC_VERSION = '20261216c';
 const cache = new Map();
 let renderSeq = 0;
 
@@ -147,9 +152,13 @@ function renderBlocks(lines) {
 
         // fenced code
         if (/^\s*```/.test(line)) {
+            const fence = line.match(/^\s*/)[0].length;
             const body = [];
             i++;
-            while (i < lines.length && !/^\s*```/.test(lines[i])) body.push(lines[i++]);
+            while (i < lines.length && !/^\s*```/.test(lines[i])) {
+                const lead = lines[i].match(/^\s*/)[0].length;
+                body.push(lines[i++].slice(Math.min(lead, fence)));
+            }
             i++;
             out.push(`<pre><code>${escapeHtml(body.join('\n'))}</code></pre>`);
             continue;
