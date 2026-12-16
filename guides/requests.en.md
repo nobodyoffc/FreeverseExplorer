@@ -75,9 +75,9 @@ Only the dealer can read the request. Nobody else can send one in your name, bec
 
 **4. POST it** to the API's URL. The server reads the raw body, so the content type doesn't matter.
 
-**5. Decrypt the reply.** The reply is the same kind of JSON object, encrypted by the dealer back to you: `type` is `AsyTwoWay` and `alg` is `EccK1AesGcm256@No1_NrC7`, the same algorithm as the request. Decrypt it with your private key and the dealer's public key. Inside is the normal reply: `code`, `message`, `data`, `got`, `total`, `last`, `bestHeight` and `bestBlockId`.
+**5. Decrypt the reply.** The reply is the same kind of JSON object, encrypted by the dealer back to you: `type` is `AsyTwoWay` and `alg` is `EccK1AesGcm256@No1_NrC7`, the same algorithm as the request. Decrypt it with your private key and the dealer's public key. Inside is the normal reply (`code`, `message`, `data`, `got`, `total`, `last`, `bestHeight`, `bestBlockId`), plus `nonce`, your request's nonce echoed back, and `balance`, your balance in satoshi after this request.
 
-The HTTP header `Code` carries the reply code in the clear. An error found before the server knows who you are, such as a body that is not a cipher (`1013`) or one it can't decrypt (`1029`), comes back as plain JSON. If the body has no `cipher` field, it isn't encrypted.
+The HTTP header `Code` carries the reply code in the clear. An error found before the server knows who you are, such as a body that is not a cipher (`1013`), comes back as plain JSON. Once it has read your `pubkeyA`, even an error such as `1029` comes back encrypted. If the body has no `cipher` field, it isn't encrypted.
 
 ### Paying
 

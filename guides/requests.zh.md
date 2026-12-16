@@ -75,9 +75,9 @@ curl 'https://cid.cash/APIP/getService/v1'
 
 **4. POST** 到该 API 的 URL。服务器读取原始请求体，Content-Type 无关紧要。
 
-**5. 解密回复。** 回复是同样形式的 JSON 对象，由 dealer 加密回给你：`type` 为 `AsyTwoWay`，`alg` 为 `EccK1AesGcm256@No1_NrC7`，与请求相同。用你的私钥和 dealer 的公钥解密，里面就是普通的回复：`code`、`message`、`data`、`got`、`total`、`last`、`bestHeight` 和 `bestBlockId`。
+**5. 解密回复。** 回复是同样形式的 JSON 对象，由 dealer 加密回给你：`type` 为 `AsyTwoWay`，`alg` 为 `EccK1AesGcm256@No1_NrC7`，与请求相同。用你的私钥和 dealer 的公钥解密，里面就是普通的回复（`code`、`message`、`data`、`got`、`total`、`last`、`bestHeight`、`bestBlockId`），另有 `nonce`（原样返回你请求中的 nonce）和 `balance`（本次请求后你的余额，单位聪）。
 
-HTTP 头 `Code` 以明文携带回复码。在服务器知道你是谁之前发现的错误，例如请求体不是密文（`1013`）或无法解密（`1029`），以明文 JSON 返回。回复中没有 `cipher` 字段，就说明它没有加密。
+HTTP 头 `Code` 以明文携带回复码。在服务器知道你是谁之前发现的错误，例如请求体不是密文（`1013`），以明文 JSON 返回。服务器一旦读到你的 `pubkeyA`，即使是 `1029` 这样的错误也会加密返回。回复中没有 `cipher` 字段，就说明它没有加密。
 
 ### 付费
 

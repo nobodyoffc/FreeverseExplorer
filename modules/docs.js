@@ -48,7 +48,7 @@ const TEXT = {
     failed: { en: 'Failed to load this document.', zh: '文档加载失败。' }
 };
 
-const DOC_VERSION = '20261216i';
+const DOC_VERSION = '20261216j';
 const cache = new Map();
 let renderSeq = 0;
 
