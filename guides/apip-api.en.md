@@ -354,5 +354,3 @@ These are served by the same WAR for particular apps and integrations. They are 
 | `/circulating`, `/totalSupply`, `/freecashInfo`, `/richlist`, `/nodeList` | Plain answers for exchanges and coin listing sites: circulating supply, total supply, chain summary, top holders, connected nodes. Open GET. |
 | `/mycoins/v1/...` | The MyCoins wallet apps. |
 | `/swapHall/v1/...` | The swap hall. |
-| `/sn2/v1/...`, `/sn3/v1/...`, `/sn18/v1/...` | The Nabox wallet integration (signed POST bodies). |
-| `/nerve/...` | The NERVE integration. |

@@ -10,6 +10,8 @@ FapiServer provides FAPI services over FUDP, the Freeverse UDP transport. Apps s
 | `MAP@No1_NrC7`, `ROAD@No1_NrC7` | Relay and routing between peers. ROAD needs MAP on the same server. | No |
 | `CALL@No1_NrC7` | Voice and video call relay. | No |
 
+The APIs of each component are listed in [FAPI APIs](#fapi-api).
+
 There are two kinds of server:
 
 - **Full server.** Has its own chain: a Freecash node, Elasticsearch, [FchParser](#fchparser) and [FeipParser](#feipparser) on the same machine. It can run every component, including BASE.

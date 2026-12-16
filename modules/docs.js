@@ -25,6 +25,12 @@ const DOCS = [
         group: 'reference',
         title: { en: 'APIP APIs', zh: 'APIP API' },
         summary: { en: 'Every HTTP API of ApipServer', zh: 'ApipServer 的全部 HTTP API' }
+    },
+    {
+        id: 'fapi-api',
+        group: 'reference',
+        title: { en: 'FAPI APIs', zh: 'FAPI API' },
+        summary: { en: 'Every API of FapiServer, by component', zh: 'FapiServer 的全部 API，按组件' }
     }
 ];
 
@@ -36,7 +42,7 @@ const TEXT = {
     failed: { en: 'Failed to load this document.', zh: '文档加载失败。' }
 };
 
-const DOC_VERSION = '20261216f';
+const DOC_VERSION = '20261216g';
 const cache = new Map();
 let renderSeq = 0;
 

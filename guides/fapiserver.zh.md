@@ -10,6 +10,8 @@ FapiServer 通过 FUDP（Freeverse 的 UDP 传输协议）提供 FAPI 服务。F
 | `MAP@No1_NrC7`、`ROAD@No1_NrC7` | 节点间中继与路由。ROAD 需要同一服务器上有 MAP。 | 不需要 |
 | `CALL@No1_NrC7` | 语音、视频通话中继。 | 不需要 |
 
+各组件的 API 见 [FAPI API](#fapi-api)。
+
 服务器分两种：
 
 - **完整服务器。** 有自己的链数据：同一台机器上运行 Freecash 节点、Elasticsearch、[FchParser](#fchparser) 和 [FeipParser](#feipparser)。可以运行包括 BASE 在内的全部组件。

@@ -354,5 +354,3 @@ GET 参数会被转成 FCDSL 查询：
 | `/circulating`、`/totalSupply`、`/freecashInfo`、`/richlist`、`/nodeList` | 供交易所和币种收录网站使用的简单应答：流通量、总量、链摘要、持币大户、已连接节点。开放 GET。 |
 | `/mycoins/v1/...` | MyCoins 钱包应用。 |
 | `/swapHall/v1/...` | 兑换大厅。 |
-| `/sn2/v1/...`、`/sn3/v1/...`、`/sn18/v1/...` | Nabox 钱包集成（签名的 POST 请求体）。 |
-| `/nerve/...` | NERVE 集成。 |
