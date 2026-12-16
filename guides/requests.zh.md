@@ -49,33 +49,33 @@ curl 'https://cid.cash/APIP/getService/v1'
 | `fcdsl` | 查询，用 FCDSL 的 JSON 形式（见 FAPI2 文档）。API 在查询之外的参数（即 GET 中多出的 URL 参数）放在 `fcdsl.other` 中，是字符串到字符串的映射。 |
 | `via` | 可选。把你带来的应用或推荐人的 FID；它从你的消费中获得分成。 |
 
-**3. 加密给 dealer。** 用你的私钥和 dealer 的公钥，AsyTwoWay 模式，算法为 `EccK1AesCbc256@No1_NrC7`。FTSP15 文档规定了它（密钥协商、密钥派生、填充和 `sum` 校验），FTSP 的 vectors 文件夹里有测试向量。结果是一个 JSON 对象，它就是请求体：
+**3. 加密给 dealer。** 用你的私钥和 dealer 的公钥，AsyTwoWay 模式，算法为 `EccK1AesGcm256@No1_NrC7`：secp256k1 密钥协商，再经 HKDF，再用 AES-256-GCM 加密。FTSP11 文档（连同 FTSP12、FTSP13）逐字节规定了它，FTSP 的 vectors 文件夹里有测试向量。结果是一个 JSON 对象，它就是请求体：
 
 ```
 {
   "type": "AsyTwoWay",
-  "alg": "EccK1AesCbc256@No1_NrC7",
-  "cipher": "mIv/GnrthEZSwMFVx4TxybzQN+DkgmH6W4Xg+1c5N8x1qz06SITm...",
-  "pubkeyA": "03ed334d89d041c180f53d4ba7cc760e8bda0b7e6ffe88c5cb8ab4d34f17bf216c",
+  "alg": "EccK1AesGcm256@No1_NrC7",
+  "cipher": "zp5ozlljIBhoWLOHKL991QAwpWGivi504yedYMTPn+74FmWkt9DSKcRjg/hr...",
+  "pubkeyA": "0262ea1b61b92a76541facf327b81f892e9b7e9e24a84917ee27172445b9ce3763",
   "pubkeyB": "031dbae899e37c0a7698c37b54969c0a4ad0db8f9e8de906e55fde713d7d35c9e3",
-  "iv": "fe4c44fe021e90caf7dcbac259c220d0",
-  "sum": "1326f622"
+  "iv": "455553441797ea77bc7583d8"
 }
 ```
 
 | 字段 | 内容 |
 | --- | --- |
-| `cipher` | 加密后的请求，Base64。 |
+| `cipher` | 加密后的请求，末尾附 16 字节 GCM 认证标签，Base64。 |
 | `pubkeyA` | 你的公钥，十六进制。服务器由它得出你的 FID：这个 FID 就是你的身份，也是付费的账户。 |
 | `pubkeyB` | dealer 的公钥，十六进制。 |
-| `iv` | 16 个随机字节，十六进制。 |
-| `sum` | 4 字节校验值，十六进制，定义见 FTSP15。 |
+| `iv` | 12 个随机字节，十六进制，每个请求都要新的。 |
 
-只有 dealer 能读出请求内容。别人也无法以你的名义发送请求，因为生成密文需要你的私钥。
+只有 dealer 能读出请求内容。别人也无法以你的名义发送请求，因为生成密文需要你的私钥；密文在途中被改动，解密就会失败（`1029`）。
+
+> 旧客户端用 `EccK1AesCbc256@No1_NrC7`（AES-CBC，见 FTSP15 文档）加密请求。服务器仍然接受，但它无法发现密文被改动，新客户端不要使用。
 
 **4. POST** 到该 API 的 URL。服务器读取原始请求体，Content-Type 无关紧要。
 
-**5. 解密回复。** 回复是同样形式的 JSON 对象，由 dealer 加密回给你：`type` 为 `AsyTwoWay`，`alg` 为 `EccK1AesGcm256@No1_NrC7`（FTSP11 文档）。注意这是 AES-GCM，而不是请求所用的 AES-CBC。用你的私钥和 dealer 的公钥解密，里面就是普通的回复：`code`、`message`、`data`、`got`、`total`、`last`、`bestHeight` 和 `bestBlockId`。
+**5. 解密回复。** 回复是同样形式的 JSON 对象，由 dealer 加密回给你：`type` 为 `AsyTwoWay`，`alg` 为 `EccK1AesGcm256@No1_NrC7`，与请求相同。用你的私钥和 dealer 的公钥解密，里面就是普通的回复：`code`、`message`、`data`、`got`、`total`、`last`、`bestHeight` 和 `bestBlockId`。
 
 HTTP 头 `Code` 以明文携带回复码。在服务器知道你是谁之前发现的错误，例如请求体不是密文（`1013`）或无法解密（`1029`），以明文 JSON 返回。回复中没有 `cipher` 字段，就说明它没有加密。
 
@@ -105,7 +105,7 @@ HTTP 头 `Code` 以明文携带回复码。在服务器知道你是谁之前发�
 | `1013` | 请求体不是有效的密文，或解密后的内容不是有效的请求。 |
 | `1018` | 缺少 `nonce`。 |
 | `1020` | 其他错误，例如查询格式不对；`data` 中有说明。 |
-| `1029` | 服务器无法解密请求体：密钥或算法不对，或 `sum` 校验失败。 |
+| `1029` | 服务器无法解密请求体：密钥或算法不对，或密文被改动。 |
 
 ## FAPI
 

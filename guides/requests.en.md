@@ -49,33 +49,33 @@ Take `data.dealerPubkey` (the key you encrypt to) and `data.dealer` (the FID you
 | `fcdsl` | The query, in the JSON form of FCDSL (the FAPI2 document). Parameters an API takes besides the query (the extra URL parameters of a GET) go in `fcdsl.other`, as a map of strings. |
 | `via` | Optional. The FID of the app or referrer that brought you; it gets a share of what you spend. |
 
-**3. Encrypt it to the dealer.** Use your private key and the dealer's public key, in AsyTwoWay mode, with the algorithm `EccK1AesCbc256@No1_NrC7`. The FTSP15 document specifies it (key agreement, key derivation, padding and the `sum` check), with test vectors in the FTSP vectors folder. The result is a JSON object, and that object is the request body:
+**3. Encrypt it to the dealer.** Use your private key and the dealer's public key, in AsyTwoWay mode, with the algorithm `EccK1AesGcm256@No1_NrC7`: secp256k1 key agreement, then HKDF, then AES-256-GCM. The FTSP11 document specifies it byte by byte (with FTSP12 and FTSP13), and the FTSP vectors folder has test vectors. The result is a JSON object, and that object is the request body:
 
 ```
 {
   "type": "AsyTwoWay",
-  "alg": "EccK1AesCbc256@No1_NrC7",
-  "cipher": "mIv/GnrthEZSwMFVx4TxybzQN+DkgmH6W4Xg+1c5N8x1qz06SITm...",
-  "pubkeyA": "03ed334d89d041c180f53d4ba7cc760e8bda0b7e6ffe88c5cb8ab4d34f17bf216c",
+  "alg": "EccK1AesGcm256@No1_NrC7",
+  "cipher": "zp5ozlljIBhoWLOHKL991QAwpWGivi504yedYMTPn+74FmWkt9DSKcRjg/hr...",
+  "pubkeyA": "0262ea1b61b92a76541facf327b81f892e9b7e9e24a84917ee27172445b9ce3763",
   "pubkeyB": "031dbae899e37c0a7698c37b54969c0a4ad0db8f9e8de906e55fde713d7d35c9e3",
-  "iv": "fe4c44fe021e90caf7dcbac259c220d0",
-  "sum": "1326f622"
+  "iv": "455553441797ea77bc7583d8"
 }
 ```
 
 | Field | Content |
 | --- | --- |
-| `cipher` | The encrypted request, Base64. |
+| `cipher` | The encrypted request with its 16-byte GCM tag at the end, Base64. |
 | `pubkeyA` | Your public key, hex. The server takes your FID from it: that FID is who you are and whose balance pays. |
 | `pubkeyB` | The dealer's public key, hex. |
-| `iv` | 16 random bytes, hex. |
-| `sum` | 4-byte check value, hex, as FTSP15 defines it. |
+| `iv` | 12 random bytes, hex, new for every request. |
 
-Only the dealer can read the request. Nobody else can send one in your name, because making the cipher takes your private key.
+Only the dealer can read the request. Nobody else can send one in your name, because making the cipher takes your private key, and any change to it on the way makes it fail (`1029`).
+
+> Older clients encrypt requests with `EccK1AesCbc256@No1_NrC7` (AES-CBC, the FTSP15 document). Servers still accept it, but it doesn't detect a changed cipher, so don't use it in a new client.
 
 **4. POST it** to the API's URL. The server reads the raw body, so the content type doesn't matter.
 
-**5. Decrypt the reply.** The reply is the same kind of JSON object, encrypted by the dealer back to you: `type` is `AsyTwoWay` and `alg` is `EccK1AesGcm256@No1_NrC7` (the FTSP11 document). Note that this is AES-GCM, not the AES-CBC of the request. Decrypt it with your private key and the dealer's public key. Inside is the normal reply: `code`, `message`, `data`, `got`, `total`, `last`, `bestHeight` and `bestBlockId`.
+**5. Decrypt the reply.** The reply is the same kind of JSON object, encrypted by the dealer back to you: `type` is `AsyTwoWay` and `alg` is `EccK1AesGcm256@No1_NrC7`, the same algorithm as the request. Decrypt it with your private key and the dealer's public key. Inside is the normal reply: `code`, `message`, `data`, `got`, `total`, `last`, `bestHeight` and `bestBlockId`.
 
 The HTTP header `Code` carries the reply code in the clear. An error found before the server knows who you are, such as a body that is not a cipher (`1013`) or one it can't decrypt (`1029`), comes back as plain JSON. If the body has no `cipher` field, it isn't encrypted.
 
@@ -105,7 +105,7 @@ When your balance is below `-minCredit`, requests get `1004`. Its `data.msg` say
 | `1013` | The body is not a valid cipher, or the decrypted text is not a valid request. |
 | `1018` | `nonce` missing. |
 | `1020` | Something else, such as a malformed query; `data` says what. |
-| `1029` | The server couldn't decrypt the body: wrong key or algorithm, or a bad `sum`. |
+| `1029` | The server couldn't decrypt the body: wrong key or algorithm, or the cipher was changed. |
 
 ## FAPI
 
