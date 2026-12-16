@@ -131,6 +131,20 @@ curl http://127.0.0.1:8080/APIP/sn2/chainInfo/v1
 - **更新 WAR。** 替换 `webapps/APIP.war`，Tomcat 会重新部署。请阅读发布说明：有些版本需要新索引或重新解析。
 - **修改地址或价格。** 在 ApipManager 中使用 **Manage service**，由所有者发送打印出的 OP_RETURN，等待其被索引。
 
+## APIP 自己的索引
+
+ApipManager 在同一个 Elasticsearch 中创建以下索引，名称前加 SID 的前六个字符（SID 以 `0093f0…` 开头时为 `0093f0_order`）：
+
+| 索引 | 内容 |
+| --- | --- |
+| `<sid6>_order` | 用户向服务的付款。 |
+| `<sid6>_balance` | 保存的用户余额。 |
+| `<sid6>_reward` | 分配给服务利益相关方的收入。 |
+| `<sid6>_webhook` | Webhook 订阅。 |
+| `<sid6>_swap_state`、`_swap_lp`、`_swap_pending`、`_swap_finished`、`_swap_price` | 兑换大厅数据。 |
+
+链上数据和 FEIP 数据都来自 [FchParser](#fchparser) 和 [FeipParser](#feipparser) 的索引。
+
 ## 常见问题
 
 | 现象 | 处理 |

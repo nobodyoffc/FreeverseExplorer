@@ -97,6 +97,23 @@ java -jar FchParser.jar
 - **日志。** 查看工作目录下的 `logs/`，大多数停顿的原因都记录在那里。
 - **离开 tmux**：按 `Ctrl+B` 再按 `D`；用 `tmux attach -t fch` 回来。
 
+## Elasticsearch 索引
+
+FchParser 创建并写入以下索引。**Start new parse** 会删除并重建全部索引。
+
+| 索引 | 内容 |
+| --- | --- |
+| `block` | 每个区块一条：高度、时间、大小、手续费、币天销毁（CDD）、交易列表。 |
+| `block_mark` | 每个区块在节点 `blk*.dat` 文件中的位置，以及是否在最佳链上。用于续解析和回滚。 |
+| `tx` | 交易：输入与输出（花费和产生的 cash）、手续费、CDD、OP_RETURN 摘要。 |
+| `cash` | 每个输出（UTXO）：所有者、金额、产生与花费信息，未花费时 `valid` 为真。 |
+| `freer` | 每个地址（FID）一条：公钥、余额、收入、支出、CDD、同一密钥在其他链上的地址。FeipParser 会加入 FEIP 字段（CID、主人、主页等）。 |
+| `opreturn` | 每条 OP_RETURN 及其签名者、接收者和高度。 |
+| `multisig` | 多签地址及其成员和 `m`/`n`。 |
+| `p2sh` | P2SH 地址及其赎回脚本。 |
+
+查看进度：`curl 'http://127.0.0.1:9200/block/_count'` 返回已解析的区块数，约为最佳高度加一。
+
 ## 常见问题
 
 | 现象 | 处理 |

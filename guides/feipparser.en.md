@@ -67,6 +67,39 @@ FeipParser can start while FchParser is still catching up: when it reaches the e
 - **Manual start from a height** and **Reparse ID list** are recovery tools. Use them only when a log message or a recovery guide asks you to.
 - **Upgrades.** A new FeipParser release may add fields or indices. Read the release notes: some changes need a new full parse (menu 1).
 
+## Elasticsearch indices
+
+FeipParser creates and writes these indices. **Start New Parse from file** deletes and recreates all of them, and clears the FEIP fields on FchParser's `freer`. The `*_history` indices keep every operation, so a chain reorganization can be undone and replayed.
+
+| Index | Holds | Protocol |
+| --- | --- | --- |
+| `feip_mark` | Parse marks: the file, position and height reached. **Restart from interruption** continues from the latest. | — |
+| `freer_history` | CID, Nobody, master, home and notice-fee operations; the current values are written to `freer`. | FEIP3, 4, 6, 9, 10 |
+| `nid` | Name IDs. | FEIP11 |
+| `reputation_history` | Reputation ratings; the totals are written to `freer`. | FEIP16 |
+| `nobody` | Addresses whose private keys were announced as leaked. | FEIP4 |
+| `protocol`, `protocol_history` | Protocols. | FEIP1 |
+| `code`, `code_history` | Codes (software packages). | FEIP2 |
+| `service`, `service_history` | Services, such as FAPI and APIP servers. | FEIP5 |
+| `app`, `app_history` | Apps. | FEIP15 |
+| `square`, `square_history` | Squares (open groups). | FEIP19 |
+| `team`, `team_history` | Teams. | FEIP18 |
+| `contact`, `contact_history` | Encrypted contacts. | FEIP12 |
+| `mail`, `mail_history` | Encrypted mail. | FEIP7 |
+| `secret`, `secret_history` | Encrypted secrets. | FEIP17 |
+| `box`, `box_history` | Boxes (encrypted personal storage). | FEIP13 |
+| `statement` | Statements. | FEIP8 |
+| `proof`, `proof_history` | Proofs. | FEIP14 |
+| `token`, `token_holder`, `token_history` | Tokens, their holders' balances, and token operations. | FEIP20 |
+| `text`, `text_history` | Texts. | FEIP21 |
+| `remark`, `remark_history` | Remarks (comments). | FEIP22 |
+| `sound`, `sound_history` | Sounds. | FEIP23 |
+| `image`, `image_history` | Images. | FEIP24 |
+| `video`, `video_history` | Videos. | FEIP25 |
+| `news` | A feed of notable acts: publishing or stopping protocols, services, codes and apps; statements; Nobody announcements; new publications, squares, teams and tokens. | — |
+
+The protocols are documented on this site's Protocols page.
+
 ## Troubleshooting
 
 | Symptom | What to do |

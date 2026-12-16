@@ -131,6 +131,20 @@ Most other APIs take a signed or encrypted request body. Use ApipClient, FC-JDK'
 - **Updating the WAR.** Replace `webapps/APIP.war`; Tomcat redeploys it. Read the release notes: some releases need new indices or a new parse.
 - **Changing the address or prices.** Use **Manage service** in ApipManager, send the printed OP_RETURN from the owner, and wait for it to be indexed.
 
+## APIP's own indices
+
+ApipManager creates these in the same Elasticsearch, named with the first six characters of the SID in front (for a SID starting `0093f0…`: `0093f0_order`):
+
+| Index | Holds |
+| --- | --- |
+| `<sid6>_order` | Payments users made to the service. |
+| `<sid6>_balance` | Saved user balances. |
+| `<sid6>_reward` | Income distributed to the service's stakeholders. |
+| `<sid6>_webhook` | Webhook subscriptions. |
+| `<sid6>_swap_state`, `_swap_lp`, `_swap_pending`, `_swap_finished`, `_swap_price` | Swap hall data. |
+
+All chain and FEIP data comes from the [FchParser](#fchparser) and [FeipParser](#feipparser) indices.
+
 ## Troubleshooting
 
 | Symptom | What to do |

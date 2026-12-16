@@ -29,7 +29,7 @@ const TEXT = {
     failed: { en: 'Failed to load this document.', zh: '文档加载失败。' }
 };
 
-const DOC_VERSION = '20261216c';
+const DOC_VERSION = '20261216d';
 const cache = new Map();
 let renderSeq = 0;
 

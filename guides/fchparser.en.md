@@ -97,6 +97,23 @@ It holds back the newest blocks (30 by default, the `reorgProtect` setting) so t
 - **Logs.** See `logs/` in the working folder. Most stalls are explained there.
 - **Detach from tmux** with `Ctrl+B` then `D`; return with `tmux attach -t fch`.
 
+## Elasticsearch indices
+
+FchParser creates and writes these indices. **Start new parse** deletes and recreates all of them.
+
+| Index | Holds |
+| --- | --- |
+| `block` | One document per block: height, time, size, fees, CDD, its transaction list. |
+| `block_mark` | The position of each block in the node's `blk*.dat` files, and whether it is on the best chain. Used to resume and to roll back. |
+| `tx` | Transactions: inputs and outputs (spent and issued cashes), fee, CDD, OP_RETURN brief. |
+| `cash` | Every output (UTXO): owner, value, birth and spend details, `valid` while unspent. |
+| `freer` | One document per address (FID): pubkey, balance, income, spending, CDD, the same key's addresses on other chains. FeipParser adds its FEIP fields (CID, master, home and others). |
+| `opreturn` | Every OP_RETURN with its signer, recipient and height. |
+| `multisig` | Multisig addresses with their members and `m`/`n`. |
+| `p2sh` | P2SH addresses and their redeem scripts. |
+
+To check progress: `curl 'http://127.0.0.1:9200/block/_count'` gives the number of parsed blocks, about the best height plus one.
+
 ## Troubleshooting
 
 | Symptom | What to do |

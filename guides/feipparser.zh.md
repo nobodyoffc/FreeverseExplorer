@@ -67,6 +67,39 @@ FchParser 尚在追赶时就可以启动 FeipParser：读到最新 `opreturn` �
 - **Manual start from a height** 和 **Reparse ID list** 是恢复工具。仅在日志或恢复指南要求时使用。
 - **升级。** 新版本可能增加字段或索引。请阅读发布说明：有些改动需要重新完整解析（菜单 1）。
 
+## Elasticsearch 索引
+
+FeipParser 创建并写入以下索引。**Start New Parse from file** 会删除并重建全部索引，并清除 FchParser 的 `freer` 上的 FEIP 字段。`*_history` 索引保存每一次操作，因此链重组时可以撤销并重放。
+
+| 索引 | 内容 | 协议 |
+| --- | --- | --- |
+| `feip_mark` | 解析标记：已到达的文件、位置和高度。**Restart from interruption** 从最新的标记继续。 | — |
+| `freer_history` | CID、Nobody、主人、主页和通知费操作；当前值写入 `freer`。 | FEIP3、4、6、9、10 |
+| `nid` | 名称 ID。 | FEIP11 |
+| `reputation_history` | 信誉评价；汇总写入 `freer`。 | FEIP16 |
+| `nobody` | 私钥被宣告泄露的地址。 | FEIP4 |
+| `protocol`、`protocol_history` | 协议。 | FEIP1 |
+| `code`、`code_history` | 代码（软件包）。 | FEIP2 |
+| `service`、`service_history` | 服务，例如 FAPI 和 APIP 服务器。 | FEIP5 |
+| `app`、`app_history` | 应用。 | FEIP15 |
+| `square`、`square_history` | 广场（开放群组）。 | FEIP19 |
+| `team`、`team_history` | 团队。 | FEIP18 |
+| `contact`、`contact_history` | 加密的联系人。 | FEIP12 |
+| `mail`、`mail_history` | 加密的邮件。 | FEIP7 |
+| `secret`、`secret_history` | 加密的密文。 | FEIP17 |
+| `box`、`box_history` | 箱子（加密的个人存储）。 | FEIP13 |
+| `statement` | 声明。 | FEIP8 |
+| `proof`、`proof_history` | 证明。 | FEIP14 |
+| `token`、`token_holder`、`token_history` | 通证、持有者余额和通证操作。 | FEIP20 |
+| `text`、`text_history` | 文本。 | FEIP21 |
+| `remark`、`remark_history` | 评论。 | FEIP22 |
+| `sound`、`sound_history` | 声音。 | FEIP23 |
+| `image`、`image_history` | 图片。 | FEIP24 |
+| `video`、`video_history` | 视频。 | FEIP25 |
+| `news` | 重要动态：协议、服务、代码和应用的发布或停止；声明；Nobody 宣告；新的发布物、广场、团队和通证。 | — |
+
+协议说明见本站“协议”页面。
+
 ## 常见问题
 
 | 现象 | 处理 |
