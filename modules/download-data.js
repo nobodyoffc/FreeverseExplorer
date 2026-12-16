@@ -28,9 +28,9 @@ export const RELEASE_FAMILIES = [
                 platform: 'android',
                 title: 'Freer for Android',
                 repo: 'Freer',
-                version: '3.7.1',
-                tag: 'v3.7.1',
-                date: '2026-12-14',
+                version: '3.7.2',
+                tag: 'v3.7.2',
+                date: '2026-12-17',
                 prerelease: false,
                 requirements: { en: 'Android 9.0 (API 28) or newer', zh: 'Android 9.0（API 28）或更高版本' },
                 notice: {
@@ -39,20 +39,18 @@ export const RELEASE_FAMILIES = [
                 },
                 changes: {
                     en: [
-                        'A servant\'s prikey from the chain: tap the no-prikey icon on its home page; the prikey in its master declaration is decrypted with the master\'s key, checked, saved, and the servant joins this vault\'s main FIDs.',
-                        'Tap a failed message\'s red mark to Resend, Edit or Delete it.',
-                        'Fixes: Delete for me lasts after reopening the chat; the FID name on the home card no longer flips between cut and whole; Back and the All box on the Add servant and Add multisig pages.'
+                        'The "Get your first FCH" board works again: a Nobody FID can no longer hold a home on chain, so the board\'s DOCK is now fixed in the app. Earlier versions can\'t reach the board.',
+                        "A new FID with no FCH is no longer asked to top up a server it can't pay."
                     ],
                     zh: [
-                        '从链上取回仆人私钥：在仆人主页点击“无私钥”图标，用主人的私钥解密其主人声明中的私钥，校验后保存，并把该仆人加入此保险库的主 FID 列表。',
-                        '点击发送失败消息的红色标记，可重发、编辑或删除。',
-                        '修复：“仅为我删除”在重新打开聊天后依然有效；主页卡片上的 FID 名称不再在截断和完整之间来回跳动；“添加仆人”和“添加多签”页面的返回按钮及“全部”勾选框。'
+                        '“领取第一笔 FCH”求助板恢复可用：明人 FID 不能再在链上登记主页，因此求助板的 DOCK 现在固定在应用中。旧版本无法连接求助板。',
+                        '没有 FCH 的新 FID 不再被要求为无力支付的服务器充值。'
                     ]
                 },
                 signedWith: 'android',
                 assets: [
-                    { name: 'Freer-3.7.1.apk', size: 55390154, sha256: 'b9bfa90649b0b1cbcd983cb64176a53d8b249d1152277e9c81fbcbc1a0a50270' },
-                    { name: 'DIDS.sig.json', size: 538, sha256: 'f217f768c3177eb43da8c546dc1b55a47ace8ce37bbdbea81758334b817f12b8',
+                    { name: 'Freer-3.7.2.apk', size: 55406538, sha256: 'f769fb79c90aa0e2652ee37322f575adbd3b705f75cd1441c82c2d86332d66d4' },
+                    { name: 'DIDS.sig.json', size: 538, sha256: '77de44d0d5e56a48f709ea7cfed0df9aa4179d1ce3a8472a4f7e429bf643eb3e',
                       label: { en: 'Signed DID list (FJYN3D7x…): paste into Freer, Tools → Verify', zh: '签名的 DID 清单（FJYN3D7x…）：粘贴到飞人“工具 → 验签”' } }
                 ]
             },
@@ -60,9 +58,9 @@ export const RELEASE_FAMILIES = [
                 platform: 'mac',
                 title: 'Freer for macOS',
                 repo: 'freer-mac',
-                version: '0.11',
-                tag: 'v0.11',
-                date: '2026-12-14',
+                version: '0.12',
+                tag: 'v0.12',
+                date: '2026-12-17',
                 prerelease: true,
                 requirements: { en: 'macOS 14.0 or later, Apple silicon only', zh: 'macOS 14.0 或更高版本，仅支持 Apple 芯片' },
                 notice: {
@@ -71,21 +69,17 @@ export const RELEASE_FAMILIES = [
                 },
                 changes: {
                     en: [
-                        'A servant\'s prikey from the chain: in the person menu, a servant without a prikey has a key-slash button; its prikey is decrypted from its master declaration with the master\'s key, checked, saved, and the servant joins this vault\'s main FIDs.',
-                        'Click a failed message\'s mark to Resend, Edit or Delete it; Delete for Me on every message.',
-                        'Uploads and downloads keep running when you leave their pane, with speed and time left; a result that finishes later shows at the bottom of the window.',
-                        'Release Sync: Carve only, upload progress, private repositories kept off DISK, a code zip already on a release is never replaced.'
+                        'The "Get your first FCH" board works again: a Nobody FID can no longer hold a home on chain, so the board\'s DOCK is now fixed in the app. Earlier versions can\'t reach the board.',
+                        "A new FID with no FCH is no longer asked to top up a server it can't pay."
                     ],
                     zh: [
-                        '从链上取回仆人私钥：在身份菜单中，没有私钥的仆人旁有“钥匙斜线”按钮；用主人的私钥解密其主人声明中的私钥，校验后保存，并把该仆人加入此保险库的主 FID 列表。',
-                        '点击发送失败消息的标记，可重发、编辑或删除；每条消息都可“仅为我删除”。',
-                        '离开页面后上传和下载继续进行，并显示速度和剩余时间；稍后完成的结果显示在窗口底部。',
-                        '发布同步：“仅上链”开关、上传进度、私有仓库不上 DISK、发布中已有的代码压缩包不会被替换。'
+                        '“领取第一笔 FCH”求助板恢复可用：明人 FID 不能再在链上登记主页，因此求助板的 DOCK 现在固定在应用中。旧版本无法连接求助板。',
+                        '没有 FCH 的新 FID 不再被要求为无力支付的服务器充值。'
                     ]
                 },
                 assets: [
-                    { name: 'Freer-0.11.dmg', size: 22275378, sha256: '1c7ee612ed797dacc6a6080cd32424b8f0b4b990cd771ca4b913aa4b3cf40e4e' },
-                    { name: 'DIDS.sig.json', size: 554, sha256: 'c028b0d50bfe1f6d315e58feb40cc3cc4522a2eff83dd5d565bf246ced6b9ea0',
+                    { name: 'Freer-0.12.dmg', size: 22286449, sha256: '7117c0e2e940085a653284ff01480c33c91c4592c385d26d9685e0e32be559d1' },
+                    { name: 'DIDS.sig.json', size: 554, sha256: 'da2a630f79d21d8c21110e785eeb6594786c2a924f57f928a77f808d28fd1f91',
                       label: { en: 'Signed DID list (FJYN3D7x…): paste into Freer, Tools → Verify', zh: '签名的 DID 清单（FJYN3D7x…）：粘贴到飞人“工具 → 验签”' } }
                 ]
             }
