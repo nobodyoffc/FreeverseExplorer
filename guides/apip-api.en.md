@@ -339,11 +339,11 @@ The `*OpHistory`, `*RateHistory` and `*History` APIs read the `*_history` indice
 
 | Path | GET | POST | What |
 | --- | --- | --- | --- |
-| `/disk/carve/v1` | — | signed | Store a file permanently (POST, signed). |
+| `/disk/carve/v1` | — | open\* or encrypted | Store a file permanently. The body is the file, plain or as an [encrypted upload](#requests). |
 | `/disk/check/v1` | open* | encrypted | Whether files are stored. |
 | `/disk/get/v1` | open* | encrypted | Get a file by DID (`did`). |
 | `/disk/list/v1` | open* | encrypted | List stored files. |
-| `/disk/put/v1` | — | signed | Store a file (POST, signed). |
+| `/disk/put/v1` | — | open\* or encrypted | Store a file. The body is the file, plain or as an [encrypted upload](#requests). |
 
 ## Other groups
 

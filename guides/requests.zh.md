@@ -12,9 +12,7 @@
 | POST，加密请求体 | 你加密所用密钥对应的 FID | 是，从你的余额扣除 | 私密查询；服务器设置 `forbidFreeApi` 后，所有 API 都用这种方式。 |
 | POST，明文请求体 | — | — | 不接受：服务器回复 `1013 Invalid CryptoDataByte format`。 |
 
-服务器把 `forbidFreeApi` 设为 `true` 后，标为“开放\*”的 API 不再应答明文 GET，请改用加密 POST。
-
-> 代码中还有 `Sign` 和 `SessionName` 请求头。它们属于旧的会话密钥方案。当前的服务器不再创建会话，所以不要基于它们编写客户端。
+服务器把 `forbidFreeApi` 设为 `true` 后，标为“开放\*”的 API 不再应答明文请求，而是返回 `1034`，请改用加密 POST。
 
 ### 加密 POST 步骤
 
@@ -79,6 +77,23 @@ curl 'https://cid.cash/APIP/getService/v1'
 
 HTTP 头 `Code` 以明文携带回复码。在服务器知道你是谁之前发现的错误，例如请求体不是密文（`1013`），以明文 JSON 返回。服务器一旦读到你的 `pubkeyA`，即使是 `1029` 这样的错误也会加密返回。回复中没有 `cipher` 字段，就说明它没有加密。
 
+### 加密上传（`disk/put`、`disk/carve`）
+
+文件可能很大，所以上传不用 JSON 密文包裹，而是作为一个二进制请求体流式发送，`Content-Type: application/x-fc-cipher`：
+
+```
+body      = 长度（4 字节，大端）| 头部 JSON | 密文 | GCM 标签（16 字节）
+header    = {"type":"AsyTwoWay","alg":"EccK1AesGcm256@No1_NrC7",
+             "pubkeyA":"<你的公钥>","pubkeyB":"<dealer 的公钥>","iv":"<12 个随机字节，十六进制>"}
+plaintext = 长度（4 字节，大端）| 请求 JSON | 文件字节
+```
+
+- 请求 JSON 就是第 2 步的那个（`url`、`time`、`nonce`，可选 `via`），不含 `fcdsl`。
+- 密钥和加密方式与其他请求相同（FTSP11）。密文是对整个明文的一个 GCM 流，标签在最末尾。
+- 服务器在存储之前先检查请求 JSON，并且只有标签匹配才保留文件。回复和第 5 步一样加密回给你，其 `data` 是存储后的条目，`did` 是文件的双重 SHA-256。
+
+在未开启 `forbidFreeApi` 的服务器上，明文上传（请求体就是文件本身）仍然可用，免费且匿名。
+
 ### 付费
 
 价格在服务记录中（`getService` 的 `data`）：
@@ -106,6 +121,7 @@ HTTP 头 `Code` 以明文携带回复码。在服务器知道你是谁之前发�
 | `1018` | 缺少 `nonce`。 |
 | `1020` | 其他错误，例如查询格式不对；`data` 中有说明。 |
 | `1029` | 服务器无法解密请求体：密钥或算法不对，或密文被改动。 |
+| `1034` | 服务器只应答加密请求（开启了 `forbidFreeApi`）。 |
 
 ## FAPI
 

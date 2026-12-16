@@ -12,9 +12,7 @@ How a client proves who it is, keeps its requests private and pays, for [APIP](#
 | POST, encrypted body | The FID of the key you encrypt with | Yes, from your balance | Private queries, and every API when the server sets `forbidFreeApi`. |
 | POST, plain body | — | — | Not accepted: the server replies `1013 Invalid CryptoDataByte format`. |
 
-When a server sets `forbidFreeApi` to `true`, the APIs marked *open\** no longer answer plain GETs. Use encrypted POSTs for them.
-
-> The code also has `Sign` and `SessionName` request headers. They belong to an older session-key scheme. Current servers create no sessions, so don't build a client on them.
+When a server sets `forbidFreeApi` to `true`, the APIs marked *open\** no longer answer plain requests: they reply `1034`. Use encrypted POSTs for them.
 
 ### Encrypted POST, step by step
 
@@ -79,6 +77,23 @@ Only the dealer can read the request. Nobody else can send one in your name, bec
 
 The HTTP header `Code` carries the reply code in the clear. An error found before the server knows who you are, such as a body that is not a cipher (`1013`), comes back as plain JSON. Once it has read your `pubkeyA`, even an error such as `1029` comes back encrypted. If the body has no `cipher` field, it isn't encrypted.
 
+### Encrypted upload (`disk/put`, `disk/carve`)
+
+A file can be large, so an upload isn't wrapped in a JSON cipher. It is streamed as one binary body, sent with `Content-Type: application/x-fc-cipher`:
+
+```
+body      = length (4 bytes, big-endian) | header JSON | ciphertext | GCM tag (16 bytes)
+header    = {"type":"AsyTwoWay","alg":"EccK1AesGcm256@No1_NrC7",
+             "pubkeyA":"<yours>","pubkeyB":"<dealer's>","iv":"<12 random bytes, hex>"}
+plaintext = length (4 bytes, big-endian) | request JSON | the file's bytes
+```
+
+- The request JSON is the one from step 2 (`url`, `time`, `nonce`, optional `via`), with no `fcdsl`.
+- The key and the cipher are the same as for any other request (FTSP11). The ciphertext is one GCM stream over the whole plaintext, with the tag at the very end.
+- The server checks the request JSON before it stores anything, and keeps the file only if the tag matches. The reply is encrypted back to you as in step 5. Its `data` holds the stored item, whose `did` is the double SHA-256 of the file.
+
+A plain upload (the file itself as the body) still works on servers that leave `forbidFreeApi` off. It is free and anonymous.
+
 ### Paying
 
 Prices are in the service record (`data` of `getService`):
@@ -106,6 +121,7 @@ When your balance is below `-minCredit`, requests get `1004`. Its `data.msg` say
 | `1018` | `nonce` missing. |
 | `1020` | Something else, such as a malformed query; `data` says what. |
 | `1029` | The server couldn't decrypt the body: wrong key or algorithm, or the cipher was changed. |
+| `1034` | The server answers only encrypted requests (`forbidFreeApi` is on). |
 
 ## FAPI
 
